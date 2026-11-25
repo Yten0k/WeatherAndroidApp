@@ -1,5 +1,7 @@
-package com.yten0chek.weatherreportandroid.feature.home.ui
+package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
+import androidx.compose.ui.res.stringResource
+import com.yten0chek.weatherreportandroid.R
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -21,7 +23,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -31,23 +32,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun HomeScreenRoute(factory: ViewModelProvider.Factory) {
-    val viewModel : HomeViewModel = viewModel(factory = factory)
+fun HomeScreenRoute(factory: ViewModelProvider.Factory, onOpenCitiSelection : () -> Unit) {
+    val viewModel: HomeViewModel = viewModel(factory = factory)
     val state by viewModel.state.collectAsStateWithLifecycle()
-    HomeScreen(state, viewModel::onAction)
+    HomeScreen(state, viewModel::onAction, onOpenCitiSelection)
 }
 
-@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun HomeScreen(
     state: HomeUiState,
-    onAction: (HomeOnAction) -> Unit = {},
+    onAction: (HomeOnAction) -> Unit,
+    onOpenCitiSelection : () -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -66,7 +66,7 @@ fun HomeScreen(
                 TopHomeBar(
                     state.city,
                     state.isLoading,
-                    onAction
+                    onOpenCitiSelection
                 )
             },
             snackbarHost = { SnackbarHost(snackbarHostState) }
@@ -82,9 +82,7 @@ fun HomeScreen(
 
                 MainContent(
                     temperature = state.temperature,
-                    weather = state.weather,
-                    temperatureMax = state.temperatureMax,
-                    temperatureMin = state.temperatureMin,
+                    weatherSummary = state.weatherSummary,
                     windSpeed = state.windSpeed,
                     onAction = onAction,
                 )
@@ -99,7 +97,7 @@ fun HomeScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "ПОГОДА НА 5 ДНЕЙ",
+                        text = stringResource(R.string.five_day_forecast),
                         fontSize = 22.sp,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -114,7 +112,7 @@ fun HomeScreen(
 fun TopHomeBar(
     city: String,
     isLoading: Boolean,
-    onAction: (HomeOnAction) -> Unit,
+    onOpenCitiSelection : () -> Unit,
 ) {
 
     Row(
@@ -136,7 +134,7 @@ fun TopHomeBar(
             )
 
             AnimatedVisibility(isLoading) {
-                Text(text = "Обновление...", color = Color.Gray)
+                Text(text = stringResource(R.string.weather_loading), color = Color.Gray)
             }
         }
 
@@ -145,7 +143,7 @@ fun TopHomeBar(
             fontSize = 24.sp,
             lineHeight = 36.sp,
             modifier = Modifier
-                .clickable(onClick = { onAction(HomeOnAction.OnPlusAction) })
+                .clickable(onClick = { onOpenCitiSelection })
                 .padding(horizontal = 6.dp),
             color = MaterialTheme.colorScheme.onBackground
         )
@@ -155,18 +153,16 @@ fun TopHomeBar(
 
 @Composable
 fun MainContent(
-    temperature: String?,
-    weather: String?,
-    temperatureMax: String?,
-    temperatureMin: String?,
-    windSpeed: String?,
+    temperature: String,
+    weatherSummary: String,
+    windSpeed: String,
     onAction: (HomeOnAction) -> Unit,
 ) {
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 114.dp)
+            .padding(horizontal = 16.dp, vertical = 28.dp)
     ) {
         Box(
             modifier = Modifier
@@ -174,7 +170,7 @@ fun MainContent(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = temperature ?: "—",
+                text = temperature,
                 fontSize = 150.sp,
                 modifier = Modifier
                     .align(Alignment.CenterStart)
@@ -185,13 +181,7 @@ fun MainContent(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = buildString {
-                append(weather ?: "Погода неизвестна")
-                append("  ")
-                append(temperatureMax ?: "—")
-                append("/")
-                append(temperatureMin ?: "—")
-            },
+            text = weatherSummary,
             fontSize = 20.sp,
             lineHeight = 24.sp,
             color = MaterialTheme.colorScheme.onBackground
@@ -200,7 +190,7 @@ fun MainContent(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "Ветер: ${windSpeed ?: "—"}",
+            text = windSpeed,
             fontSize = 20.sp,
             color = MaterialTheme.colorScheme.onBackground
         )

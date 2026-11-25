@@ -5,7 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.add
 import androidx.fragment.app.commit
-import com.yten0chek.weatherreportandroid.feature.home.ui.HomeFragment
+import com.yten0chek.weatherreportandroid.feature.currentweather.ui.HomeFragment
 
 class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,6 +19,5 @@ class MainActivity : FragmentActivity() {
                 add<HomeFragment>(R.id.fragment_container)
             }
         }
-
     }
 }
