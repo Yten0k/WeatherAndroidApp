@@ -23,7 +23,7 @@ class HomeViewModel(val weatherRepository: WeatherRepository) :
             city = "Екатеринбург",
             temperature = "—",
             windSpeed = "Ветер: —",
-            weatherSummary = "weather_no_data",
+            weatherSummary = "Нет данных",
         )
     }
 
