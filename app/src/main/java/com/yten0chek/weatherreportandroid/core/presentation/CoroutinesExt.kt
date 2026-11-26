@@ -19,7 +19,6 @@ fun CoroutineScope.launchSafe(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e("WeatherApp",e.toString())
             onError(e)
         }
     }

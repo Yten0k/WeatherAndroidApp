@@ -40,7 +40,6 @@ class WeatherApiDataSource : WeatherRemoteDataSource {
         longitude: Double
     ): WeatherResponseDto {
         val api = retrofit.create<WeatherApi>()
-        Log.d("WeatherApp", "кинул запрос апишке")
 
         return api.getWeather(latitude, longitude)
     }

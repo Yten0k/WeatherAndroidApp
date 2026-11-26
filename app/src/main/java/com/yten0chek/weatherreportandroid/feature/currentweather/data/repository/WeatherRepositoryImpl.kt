@@ -13,7 +13,6 @@ class WeatherRepositoryImpl(val remoteDataSource: WeatherRemoteDataSource) :
         latitude: Double,
         longitude: Double
     ): Weather {
-        Log.d("WeatherApp", "начинаю формирование запроса")
         val response = remoteDataSource.getWeather(latitude, longitude)
 
         if (response.daily.temperatureMax.isEmpty() || response.daily.temperatureMin.isEmpty())
@@ -29,7 +28,6 @@ class WeatherRepositoryImpl(val remoteDataSource: WeatherRemoteDataSource) :
             temperatureMin =
                 response.daily.temperatureMin[0]
         )
-        Log.d("WeatherApp", "получил и обработал запрос")
 
         return weather
     }
