@@ -37,17 +37,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun HomeScreenRoute(factory: ViewModelProvider.Factory, onOpenCitiSelection : () -> Unit) {
-    val viewModel: HomeViewModel = viewModel(factory = factory)
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    HomeScreen(state, viewModel::onAction, onOpenCitiSelection)
-}
-
-@Composable
 fun HomeScreen(
     state: HomeUiState,
     onAction: (HomeOnAction) -> Unit,
-    onOpenCitiSelection : () -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -66,7 +58,7 @@ fun HomeScreen(
                 TopHomeBar(
                     state.city,
                     state.isLoading,
-                    onOpenCitiSelection
+                    onAction
                 )
             },
             snackbarHost = { SnackbarHost(snackbarHostState) }
@@ -112,7 +104,7 @@ fun HomeScreen(
 fun TopHomeBar(
     city: String,
     isLoading: Boolean,
-    onOpenCitiSelection : () -> Unit,
+    onAction: (HomeOnAction) -> Unit
 ) {
 
     Row(
@@ -143,7 +135,7 @@ fun TopHomeBar(
             fontSize = 24.sp,
             lineHeight = 36.sp,
             modifier = Modifier
-                .clickable(onClick = { onOpenCitiSelection })
+                .clickable(onClick = { onAction(HomeOnAction.OnOpenCitySelectionAction) })
                 .padding(horizontal = 6.dp),
             color = MaterialTheme.colorScheme.onBackground
         )
