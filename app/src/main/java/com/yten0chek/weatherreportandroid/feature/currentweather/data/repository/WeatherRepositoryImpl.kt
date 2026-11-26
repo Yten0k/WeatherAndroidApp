@@ -1,5 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.data.repository
 
+import android.util.Log
 import androidx.compose.ui.res.stringResource
 import com.yten0chek.weatherreportandroid.R
 import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.WeatherRemoteDataSource
@@ -12,13 +13,13 @@ class WeatherRepositoryImpl(val remoteDataSource: WeatherRemoteDataSource) :
         latitude: Double,
         longitude: Double
     ): Weather {
-
+        Log.d("WeatherApp", "начинаю формирование запроса")
         val response = remoteDataSource.getWeather(latitude, longitude)
 
         if (response.daily.temperatureMax.isEmpty() || response.daily.temperatureMin.isEmpty())
             throw IllegalStateException("Empty temperatures lists")
 
-        val weather: Weather = Weather(
+        val weather = Weather(
             temperature = response.current.temperature,
             weather = weatherParse(response.current.weatherCode),
             windSpeed = response.current.windSpeed,
@@ -28,6 +29,7 @@ class WeatherRepositoryImpl(val remoteDataSource: WeatherRemoteDataSource) :
             temperatureMin =
                 response.daily.temperatureMin[0]
         )
+        Log.d("WeatherApp", "получил и обработал запрос")
 
         return weather
     }

@@ -44,7 +44,7 @@ class HomeViewModel(val weatherRepository: WeatherRepository) :
             mutableState.update {
                 it.startLoading()
             }
-            val weather = weatherRepository.getWeather(1.1, 1.1)
+            val weather = weatherRepository.getWeather(56.8333, 60.5833)
             mutableState.update {
                 it.endLoadingWithData(
                     temperature = weather.temperature.toInt(),

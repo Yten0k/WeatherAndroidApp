@@ -1,5 +1,6 @@
 package com.yten0chek.weatherreportandroid.core.presentation
 
+import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -18,6 +19,7 @@ fun CoroutineScope.launchSafe(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            Log.e("WeatherApp",e.toString())
             onError(e)
         }
     }
