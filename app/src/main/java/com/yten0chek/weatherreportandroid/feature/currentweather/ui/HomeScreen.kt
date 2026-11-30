@@ -2,7 +2,6 @@ package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
 import androidx.compose.ui.res.stringResource
 import com.yten0chek.weatherreportandroid.R
-import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,23 +22,18 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun HomeScreen(
     state: HomeUiState,
-    onAction: (HomeOnAction) -> Unit,
+    onAction: (HomeUiAction) -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -104,7 +98,7 @@ fun HomeScreen(
 fun TopHomeBar(
     city: String,
     isLoading: Boolean,
-    onAction: (HomeOnAction) -> Unit
+    onAction: (HomeUiAction) -> Unit
 ) {
 
     Row(
@@ -131,11 +125,11 @@ fun TopHomeBar(
         }
 
         Text(
-            text = "+",
+            text = stringResource(R.string.city_selection),
             fontSize = 24.sp,
             lineHeight = 36.sp,
             modifier = Modifier
-                .clickable(onClick = { onAction(HomeOnAction.OnOpenCitySelectionAction) })
+                .clickable(onClick = { onAction(HomeUiAction.UiOpenCitySelectionAction) })
                 .padding(horizontal = 6.dp),
             color = MaterialTheme.colorScheme.onBackground
         )
@@ -148,7 +142,7 @@ fun MainContent(
     temperature: String,
     weatherSummary: String,
     windSpeed: String,
-    onAction: (HomeOnAction) -> Unit,
+    onAction: (HomeUiAction) -> Unit,
 ) {
 
     Column(
@@ -166,7 +160,7 @@ fun MainContent(
                 fontSize = 150.sp,
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .clickable(onClick = { onAction(HomeOnAction.OnRefreshAction) })
+                    .clickable(onClick = { onAction(HomeUiAction.UiRefreshAction) })
             )
         }
 

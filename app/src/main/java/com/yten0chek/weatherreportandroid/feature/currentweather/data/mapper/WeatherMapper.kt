@@ -2,6 +2,7 @@ package com.yten0chek.weatherreportandroid.feature.currentweather.data.mapper
 
 import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.dto.WeatherResponseDto
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.Weather
+import javax.inject.Inject
 
 fun WeatherResponseDto.toDomain() : Weather{
     if (this.daily.temperatureMax.isEmpty() || this.daily.temperatureMin.isEmpty())

@@ -13,7 +13,7 @@ class HomeViewModel(
     private val weatherRepository: WeatherRepository,
     private val onOpenCitySelection: () -> Unit
 ) :
-    BaseViewModel<HomeUiState, HomeOnAction>() {
+    BaseViewModel<HomeUiState, HomeUiAction>() {
 
     init {
         refresh()
@@ -29,15 +29,15 @@ class HomeViewModel(
         )
     }
 
-    override fun onAction(action: HomeOnAction) {
+    override fun onAction(action: HomeUiAction) {
         when (action) {
-            HomeOnAction.OnRefreshAction -> refresh()
-            HomeOnAction.OnOpenCitySelectionAction -> onOpenCitySelection()
+            HomeUiAction.UiRefreshAction -> refresh()
+            HomeUiAction.UiOpenCitySelectionAction -> onOpenCitySelection()
         }
     }
 
     private fun refresh() {
-        viewModelScope.launchSafe(
+        launchSafe(
             onError = { error ->
                 mutableState.update {
                     it.endLoadingWithError(error)

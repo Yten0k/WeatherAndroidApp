@@ -1,44 +1,56 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
-import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.content.Context
+import com.yten0chek.weatherreportandroid.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.ViewCompositionStrategy
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.yten0chek.weatherreportandroid.App
 import com.yten0chek.weatherreportandroid.core.network.retrofit
 import com.yten0chek.weatherreportandroid.core.presentation.BaseFragment
 import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.WeatherApi
 import com.yten0chek.weatherreportandroid.feature.currentweather.data.repository.WeatherRepositoryImpl
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.repository.WeatherRepository
+import com.yten0chek.weatherreportandroid.feature.settings.ui.SettingsFragment
 import retrofit2.create
+import javax.inject.Inject
 
 class HomeFragment : BaseFragment() {
 
-    private val weatherRepository: WeatherRepository =
-        WeatherRepositoryImpl(retrofit.create<WeatherApi>())
-    private val homeViewModelFactory: ViewModelProvider.Factory =
-        homeViewModelFactory(repository = weatherRepository, { openCitySelection() })
+    @Inject
+    lateinit var homeViewModelFactory: HomeViewModelFactory
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+
+        (context.applicationContext as App)
+            .appComponent
+            .inject(this)
+    }
 
     @Composable
     override fun Content() {
 
-        val viewModel: HomeViewModel = viewModel(factory = homeViewModelFactory)
+        val viewModel: HomeViewModel = viewModel(
+            factory = homeViewModelFactory.homeViewModelFactory(
+                    onOpenCitiSelection = ::openCitySelection
+                )
+        )
         val state by viewModel.state.collectAsStateWithLifecycle()
 
         HomeScreen(
-            state=state,
-            onAction =viewModel::onAction
+            state = state,
+            onAction = viewModel::onAction
         )
     }
 
-    private fun openCitySelection(){
-
+    private fun openCitySelection() {
+        parentFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .replace(R.id.fragment_container, SettingsFragment())
+            .addToBackStack(null)
+            .commit()
     }
 }
