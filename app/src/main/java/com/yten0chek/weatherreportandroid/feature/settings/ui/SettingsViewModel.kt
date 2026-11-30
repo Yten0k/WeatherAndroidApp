@@ -2,6 +2,7 @@ package com.yten0chek.weatherreportandroid.feature.settings.ui
 
 import androidx.lifecycle.viewModelScope
 import com.yten0chek.weatherreportandroid.core.presentation.BaseViewModel
+import com.yten0chek.weatherreportandroid.core.presentation.launch
 import com.yten0chek.weatherreportandroid.core.presentation.launchSafe
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
@@ -54,7 +55,7 @@ class SettingsViewModel(
     }
 
     fun getUnits() {
-        launchSafe(
+        launch(
             onError = { e ->
                 mutableState.update { it.endLaunchWithError(e) }
             }
