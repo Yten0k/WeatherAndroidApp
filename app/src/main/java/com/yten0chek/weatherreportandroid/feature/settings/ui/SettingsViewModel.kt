@@ -2,9 +2,9 @@ package com.yten0chek.weatherreportandroid.feature.settings.ui
 
 import androidx.lifecycle.viewModelScope
 import com.yten0chek.weatherreportandroid.core.presentation.BaseViewModel
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.SettingsUnits
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureConsts
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedConsts
+import com.yten0chek.weatherreportandroid.core.presentation.launchSafe
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -13,23 +13,23 @@ class SettingsViewModel(
     private val repository: SettingsRepository,
     private val onBackAction: () -> Unit
 ) :
-    BaseViewModel<SettingsUiState, SettingsOnAction>() {
+    BaseViewModel<SettingsUiState, SettingsUiAction>() {
     init {
         getUnits()
     }
 
     override fun getInitialUiState(): SettingsUiState {
         return SettingsUiState(
-            windSpeedUnit = WindSpeedConsts.KILOMETERS_PER_HOUR,
-            temperatureUnit = TemperatureConsts.CELSIUS,
+            windSpeedUnit = WindSpeedUnit.KILOMETERS_PER_HOUR,
+            temperatureUnit = TemperatureUnit.CELSIUS,
         )
     }
 
-    override fun onAction(action: SettingsOnAction) {
+    override fun onAction(action: SettingsUiAction) {
         when (action) {
-            SettingsOnAction.OnBackAction -> onBackAction()
+            SettingsUiAction.UiBackAction -> onBackAction()
 
-            is SettingsOnAction.OnWindSpeedSelect -> {
+            is SettingsUiAction.UiWindSpeedSelect -> {
                 mutableState.update {
                     it.selectWindSpeedUnit(
                         action.unit
@@ -40,7 +40,7 @@ class SettingsViewModel(
                 }
             }
 
-            is SettingsOnAction.OnTemperatureUnitSelect -> {
+            is SettingsUiAction.UiTemperatureUnitSelect -> {
                 mutableState.update {
                     it.selectTemperatureUnit(
                         action.unit
@@ -52,12 +52,19 @@ class SettingsViewModel(
             }
         }
     }
+
     fun getUnits() {
-        viewModelScope.launch {
+        viewModelScope.launchSafe(
+            onError = { e ->
+                mutableState.update { it.endLaunchWithError(e) }
+            }
+        ) {
             val response = repository.getUnits()
             mutableState.update {
-                it.selectTemperatureUnit(response.temperatureUnit)
-                    .selectWindSpeedUnit(response.windSpeedUnit)
+                it.selectTemperatureNWindSpeedUnit(
+                    temperatureUnit = response.temperatureUnit,
+                    windSpeedUnit = response.windSpeedUnit
+                )
             }
         }
     }

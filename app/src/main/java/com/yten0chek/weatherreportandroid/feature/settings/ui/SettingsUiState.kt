@@ -1,13 +1,11 @@
 package com.yten0chek.weatherreportandroid.feature.settings.ui
 
-import android.health.connect.datatypes.units.Temperature
-import com.yten0chek.weatherreportandroid.core.presentation.BaseOnAction
 import com.yten0chek.weatherreportandroid.core.presentation.BaseUiState
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureConsts
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedConsts
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
 
 data class SettingsUiState(
     val error: String? = null,
-    val windSpeedUnit : WindSpeedConsts,
-    val temperatureUnit : TemperatureConsts,
+    val windSpeedUnit : WindSpeedUnit,
+    val temperatureUnit : TemperatureUnit,
 ) : BaseUiState

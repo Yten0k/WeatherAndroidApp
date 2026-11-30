@@ -25,14 +25,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.yten0chek.weatherreportandroid.R
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureConsts
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedConsts
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
 
 
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
-    onAction: (SettingsOnAction) -> Unit,
+    onAction: (SettingsUiAction) -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -60,7 +60,7 @@ fun SettingsScreen(
 }
 
 @Composable
-fun TopBar(onAction: (SettingsOnAction) -> Unit) {
+fun TopBar(onAction: (SettingsUiAction) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -84,7 +84,7 @@ fun TopBar(onAction: (SettingsOnAction) -> Unit) {
             fontSize = 24.sp,
             lineHeight = 36.sp,
             modifier = Modifier
-                .clickable(onClick = { onAction(SettingsOnAction.OnBackAction) })
+                .clickable(onClick = { onAction(SettingsUiAction.UiBackAction) })
                 .padding(horizontal = 6.dp),
             color = MaterialTheme.colorScheme.onBackground
         )
@@ -94,9 +94,9 @@ fun TopBar(onAction: (SettingsOnAction) -> Unit) {
 
 @Composable
 fun MainContent(
-    temperatureUnit: TemperatureConsts,
-    windSpeedUnit: WindSpeedConsts,
-    onAction: (SettingsOnAction) -> Unit
+    temperatureUnit: TemperatureUnit,
+    windSpeedUnit: WindSpeedUnit,
+    onAction: (SettingsUiAction) -> Unit
 ) {
     TemperatureUnitCard(
         tempUnit = temperatureUnit,
@@ -110,8 +110,8 @@ fun MainContent(
 
 @Composable
 fun TemperatureUnitCard(
-    tempUnit: TemperatureConsts,
-    onAction: (SettingsOnAction) -> Unit,
+    tempUnit: TemperatureUnit,
+    onAction: (SettingsUiAction) -> Unit,
 ) {
     Card(
         modifier = Modifier
@@ -124,14 +124,14 @@ fun TemperatureUnitCard(
                 fontSize = 32.sp,
                 modifier = Modifier.padding(8.dp)
             )
-            TemperatureConsts.entries.forEach { unit ->
+            TemperatureUnit.entries.forEach { unit ->
                 val selected = tempUnit == unit
 
                 Row(
                     modifier = Modifier.selectable(
                         selected = selected,
                         onClick = {
-                            onAction(SettingsOnAction.OnTemperatureUnitSelect(unit))
+                            onAction(SettingsUiAction.UiTemperatureUnitSelect(unit))
                         }
                     ),
                     verticalAlignment = Alignment.CenterVertically
@@ -139,14 +139,14 @@ fun TemperatureUnitCard(
                     RadioButton(
                         selected = selected,
                         onClick = {
-                            onAction(SettingsOnAction.OnTemperatureUnitSelect(unit))
+                            onAction(SettingsUiAction.UiTemperatureUnitSelect(unit))
                         }
                     )
 
                     Text(
                         text = when (unit) {
-                            TemperatureConsts.CELSIUS -> stringResource(R.string.celsius)
-                            TemperatureConsts.FAHRENHEIT -> stringResource(R.string.fahrenheit)
+                            TemperatureUnit.CELSIUS -> stringResource(R.string.celsius)
+                            TemperatureUnit.FAHRENHEIT -> stringResource(R.string.fahrenheit)
                         },
                         fontSize = 20.sp
                     )
@@ -158,8 +158,8 @@ fun TemperatureUnitCard(
 
 @Composable
 fun WindSpeedUnitCard(
-    tempUnit: WindSpeedConsts,
-    onAction: (SettingsOnAction) -> Unit,
+    tempUnit: WindSpeedUnit,
+    onAction: (SettingsUiAction) -> Unit,
 ) {
     Card(
         modifier = Modifier
@@ -172,14 +172,14 @@ fun WindSpeedUnitCard(
                 fontSize = 32.sp,
                 modifier = Modifier.padding(8.dp)
             )
-            WindSpeedConsts.entries.forEach { unit ->
+            WindSpeedUnit.entries.forEach { unit ->
                 val selected = tempUnit == unit
 
                 Row(
                     modifier = Modifier.selectable(
                         selected = selected,
                         onClick = {
-                            onAction(SettingsOnAction.OnWindSpeedSelect(unit))
+                            onAction(SettingsUiAction.UiWindSpeedSelect(unit))
                         }
                     ),
                     verticalAlignment = Alignment.CenterVertically
@@ -187,14 +187,14 @@ fun WindSpeedUnitCard(
                     RadioButton(
                         selected = selected,
                         onClick = {
-                            onAction(SettingsOnAction.OnWindSpeedSelect(unit))
+                            onAction(SettingsUiAction.UiWindSpeedSelect(unit))
                         }
                     )
 
                     Text(
                         text = when (unit) {
-                            WindSpeedConsts.METERS_PER_SECOND -> stringResource(R.string.meters_per_second)
-                            WindSpeedConsts.KILOMETERS_PER_HOUR -> stringResource(R.string.kilometers_per_hour)
+                            WindSpeedUnit.METERS_PER_SECOND -> stringResource(R.string.meters_per_second)
+                            WindSpeedUnit.KILOMETERS_PER_HOUR -> stringResource(R.string.kilometers_per_hour)
                         },
                         fontSize = 20.sp
                     )

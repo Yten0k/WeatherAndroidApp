@@ -1,10 +1,20 @@
 package com.yten0chek.weatherreportandroid.feature.settings.ui
 
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureConsts
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedConsts
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
 
-fun SettingsUiState.selectTemperatureUnit(unit : TemperatureConsts) : SettingsUiState =
+fun SettingsUiState.selectTemperatureUnit(unit : TemperatureUnit) : SettingsUiState =
     copy(temperatureUnit = unit)
 
-fun SettingsUiState.selectWindSpeedUnit(unit : WindSpeedConsts) : SettingsUiState =
+fun SettingsUiState.selectWindSpeedUnit(unit : WindSpeedUnit) : SettingsUiState =
     copy(windSpeedUnit = unit)
+
+fun SettingsUiState.selectTemperatureNWindSpeedUnit(
+    temperatureUnit : TemperatureUnit,
+    windSpeedUnit : WindSpeedUnit,
+) : SettingsUiState =
+    copy(
+        temperatureUnit = temperatureUnit,
+        windSpeedUnit = windSpeedUnit)
+
+fun SettingsUiState.endLaunchWithError(e : Throwable) : SettingsUiState = copy(error = e.toString())

@@ -1,9 +1,11 @@
 package com.yten0chek.weatherreportandroid.feature.settings.ui
 
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -15,20 +17,18 @@ import com.yten0chek.weatherreportandroid.feature.settings.domain.repository.Set
 
 class SettingsFragment : BaseFragment() {
 
+    private val viewModel: SettingsViewModel by viewModels {
+        val localDataStore =
+            SettingsLocalDataStore(requireContext().applicationContext)
+        val repository = SettingsRepositoryImpl(localDataStore)
 
+        settingsViewModelFactory(repository) {
+            onBackAction()
+        }
+    }
 
     @Composable
     override fun Content() {
-
-        val localDataStore = SettingsLocalDataStore(requireContext().applicationContext)
-
-        val repository = SettingsRepositoryImpl(localDataStore)
-
-        val settingsViewModelFactory = settingsViewModelFactory(repository) {
-            onBackAction()
-        }
-
-        val viewModel: SettingsViewModel = viewModel(factory = settingsViewModelFactory)
         val state by viewModel.state.collectAsStateWithLifecycle()
 
         SettingsScreen(
@@ -37,7 +37,7 @@ class SettingsFragment : BaseFragment() {
         )
     }
 
-    fun onBackAction() {
+    private fun onBackAction() {
         parentFragmentManager.popBackStack()
     }
 }
