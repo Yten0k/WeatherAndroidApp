@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">weatherReportAndroid</string>
+    <string name="weather_loading">Обновление...</string>
+    <string name="five_day_forecast">ПОГОДА НА 5 ДНЕЙ</string>
+    <string name="weather_no_data">Нет данных</string>
+    <string name="no_data">—</string>
+    <string name="weather_condition_sunny">Солнечно</string>
+    <string name="weather_condition_cloudy">Пасмурно</string>
+    <string name="wind_speed_unavailable">Ветер: —</string>
+    <string name="weather_load_error">Ошибка загрузки</string>
+    <string name="settings_title">Настройки</string>
+    <string name="on_back">Назад</string>
+    <string name="city_selection">+</string>
+    <string name="temperature">Температура</string>
+    <string name="wind_speed">Скорость ветра</string>
+    <string name="celsius">Цельсии (°C)</string>
+    <string name="fahrenheit">Фаренгейты (°F)</string>
+    <string name="kilometers_per_hour">км/ч</string>
+    <string name="meters_per_second">м/с</string>
+    <string name="settings">⚙︎</string>
+</resources>

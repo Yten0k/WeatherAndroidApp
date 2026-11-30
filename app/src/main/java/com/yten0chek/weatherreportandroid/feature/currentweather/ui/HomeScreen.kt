@@ -124,15 +124,27 @@ fun TopHomeBar(
             }
         }
 
-        Text(
-            text = stringResource(R.string.city_selection),
-            fontSize = 24.sp,
-            lineHeight = 36.sp,
-            modifier = Modifier
-                .clickable(onClick = { onAction(HomeUiAction.UiOpenCitySelectionAction) })
-                .padding(horizontal = 6.dp),
-            color = MaterialTheme.colorScheme.onBackground
-        )
+        Row() {
+            Text(
+                text = stringResource(R.string.city_selection),
+                fontSize = 24.sp,
+                lineHeight = 36.sp,
+                modifier = Modifier
+                    .clickable(onClick = { onAction(HomeUiAction.UiOpenCitySelectionAction) })
+                    .padding(horizontal = 6.dp),
+                color = MaterialTheme.colorScheme.onBackground
+            )
+
+            Text(
+                text = stringResource(R.string.settings),
+                fontSize = 24.sp,
+                lineHeight = 36.sp,
+                modifier = Modifier
+                    .clickable(onClick = { onAction(HomeUiAction.UiBackAction) })
+                    .padding(horizontal = 6.dp),
+                color = MaterialTheme.colorScheme.onBackground
+            )
+        }
 
     }
 }

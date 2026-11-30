@@ -10,11 +10,10 @@ class HomeViewModelFactory @Inject constructor(
     private val repository: WeatherRepository
 ) {
     fun homeViewModelFactory(
-        onOpenCitiSelection: () -> Unit
     ): ViewModelProvider.Factory =
         viewModelFactory {
             initializer {
-                HomeViewModel(repository, onOpenCitiSelection)
+                HomeViewModel(repository)
             }
         }
 }

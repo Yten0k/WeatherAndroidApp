@@ -10,12 +10,12 @@ import kotlinx.coroutines.launch
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 
-fun ViewModel.launchSafe(
+fun CoroutineScope.launchSafe(
     context: CoroutineContext = EmptyCoroutineContext,
     onError: suspend (Throwable) -> Unit = {},
     block: suspend CoroutineScope.() -> Unit
 ): Job {
-    return viewModelScope.launch(context) {
+    return launch(context) {
         try {
             block()
         } catch (e: CancellationException) {

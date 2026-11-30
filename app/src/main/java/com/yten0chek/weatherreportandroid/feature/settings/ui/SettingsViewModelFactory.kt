@@ -5,9 +5,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.yten0chek.weatherreportandroid.feature.settings.domain.repository.SettingsRepository
 
-fun settingsViewModelFactory(repository: SettingsRepository, onBackAction: () -> Unit): ViewModelProvider.Factory =
+fun settingsViewModelFactory(repository: SettingsRepository): ViewModelProvider.Factory =
     viewModelFactory {
         initializer {
-            SettingsViewModel(repository, onBackAction)
+            SettingsViewModel(repository)
         }
     }

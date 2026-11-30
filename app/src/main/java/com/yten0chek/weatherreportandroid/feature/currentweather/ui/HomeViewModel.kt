@@ -2,6 +2,7 @@ package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
 import androidx.lifecycle.viewModelScope
 import com.yten0chek.weatherreportandroid.core.presentation.BaseViewModel
+import com.yten0chek.weatherreportandroid.core.presentation.launch
 import com.yten0chek.weatherreportandroid.core.presentation.launchSafe
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.repository.WeatherRepository
 import kotlinx.coroutines.flow.update
@@ -11,9 +12,8 @@ private const val DEFAULT_LONGITUDE = 60.5833
 
 class HomeViewModel(
     private val weatherRepository: WeatherRepository,
-    private val onOpenCitySelection: () -> Unit
 ) :
-    BaseViewModel<HomeUiState, HomeUiAction>() {
+    BaseViewModel<HomeUiState, HomeUiAction, HomeUiEffect>() {
 
     init {
         refresh()
@@ -32,12 +32,13 @@ class HomeViewModel(
     override fun onAction(action: HomeUiAction) {
         when (action) {
             HomeUiAction.UiRefreshAction -> refresh()
-            HomeUiAction.UiOpenCitySelectionAction -> onOpenCitySelection()
+            HomeUiAction.UiOpenCitySelectionAction -> mutableUiEffect.tryEmit(HomeUiEffect.OnCitySelect)
+            HomeUiAction.UiBackAction -> mutableUiEffect.tryEmit(HomeUiEffect.OnSettings)
         }
     }
 
     private fun refresh() {
-        launchSafe(
+        launch(
             onError = { error ->
                 mutableState.update {
                     it.endLoadingWithError(error)

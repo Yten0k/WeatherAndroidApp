@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.view.View
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProvider
@@ -22,14 +23,20 @@ class SettingsFragment : BaseFragment() {
             SettingsLocalDataStore(requireContext().applicationContext)
         val repository = SettingsRepositoryImpl(localDataStore)
 
-        settingsViewModelFactory(repository) {
-            onBackAction()
-        }
+        settingsViewModelFactory(repository)
     }
 
     @Composable
     override fun Content() {
         val state by viewModel.state.collectAsStateWithLifecycle()
+
+        LaunchedEffect(viewLifecycleOwner) {
+            viewModel.uiEffect.collect {
+                when(it){
+                    SettingsUiEffect.OnBack -> onBackAction()
+                }
+            }
+        }
 
         SettingsScreen(
             state = state,

@@ -3,6 +3,7 @@ package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 import android.content.Context
 import com.yten0chek.weatherreportandroid.R
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,11 +35,18 @@ class HomeFragment : BaseFragment() {
     override fun Content() {
 
         val viewModel: HomeViewModel = viewModel(
-            factory = homeViewModelFactory.homeViewModelFactory(
-                    onOpenCitiSelection = ::openCitySelection
-                )
+            factory = homeViewModelFactory.homeViewModelFactory()
         )
         val state by viewModel.state.collectAsStateWithLifecycle()
+
+        LaunchedEffect(viewLifecycleOwner) {
+            viewModel.uiEffect.collect {
+                when(it){
+                    HomeUiEffect.OnSettings -> openSettings()
+                    HomeUiEffect.OnCitySelect -> openCitySelection()
+                }
+            }
+        }
 
         HomeScreen(
             state = state,
@@ -47,6 +55,10 @@ class HomeFragment : BaseFragment() {
     }
 
     private fun openCitySelection() {
+
+    }
+
+    private fun openSettings(){
         parentFragmentManager.beginTransaction()
             .setReorderingAllowed(true)
             .replace(R.id.fragment_container, SettingsFragment())
