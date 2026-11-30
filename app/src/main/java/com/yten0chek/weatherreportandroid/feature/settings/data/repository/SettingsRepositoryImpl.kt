@@ -1,6 +1,8 @@
 package com.yten0chek.weatherreportandroid.feature.settings.data.repository
 
 import com.yten0chek.weatherreportandroid.feature.settings.data.local.LocalDataStore
+import com.yten0chek.weatherreportandroid.feature.settings.data.mapper.fromTConstToString
+import com.yten0chek.weatherreportandroid.feature.settings.data.mapper.fromWSConstToString
 import com.yten0chek.weatherreportandroid.feature.settings.data.mapper.toDomain
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.SettingsUnits
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
@@ -13,11 +15,11 @@ class SettingsRepositoryImpl(private val localDataStore: LocalDataStore) : Setti
     }
 
     override suspend fun putTemperatureUnit(temperatureUnit: TemperatureUnit) {
-        localDataStore.putTemperature(temperatureUnit.toDataStore)
+        localDataStore.putTemperature(temperatureUnit.fromTConstToString())
     }
 
     override suspend fun putWindSpeedUnit(windSpeedUnit: WindSpeedUnit) {
-        localDataStore.putWindSpeed(windSpeedUnit.toDataStore)
+        localDataStore.putWindSpeed(windSpeedUnit.fromWSConstToString())
     }
 
 }

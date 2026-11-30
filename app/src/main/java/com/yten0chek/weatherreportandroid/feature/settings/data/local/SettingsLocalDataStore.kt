@@ -12,12 +12,6 @@ import kotlinx.coroutines.flow.map
 
 class SettingsLocalDataStore(private val context: Context) : LocalDataStore {
 
-    companion object {
-        private val Context.dataStore by preferencesDataStore(name = "settings")
-        private val temperatureKey = stringPreferencesKey("temperature")
-        private val windSpeedKey = stringPreferencesKey("windSpeed")
-    }
-
     val settingsFlow: Flow<SettingsUnitsDto> = context.dataStore.data.map { preferences ->
         SettingsUnitsDto(
             temperature = preferences[temperatureKey],
@@ -42,5 +36,11 @@ class SettingsLocalDataStore(private val context: Context) : LocalDataStore {
             temperature = settingsFlow.first().temperature,
             windSpeed = settingsFlow.first().windSpeed,
         )
+    }
+
+    companion object {
+        private val Context.dataStore by preferencesDataStore(name = "settings")
+        private val temperatureKey = stringPreferencesKey("temperature")
+        private val windSpeedKey = stringPreferencesKey("windSpeed")
     }
 }

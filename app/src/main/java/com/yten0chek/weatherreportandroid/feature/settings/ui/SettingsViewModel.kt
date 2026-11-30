@@ -54,7 +54,7 @@ class SettingsViewModel(
     }
 
     fun getUnits() {
-        viewModelScope.launchSafe(
+        launchSafe(
             onError = { e ->
                 mutableState.update { it.endLaunchWithError(e) }
             }
