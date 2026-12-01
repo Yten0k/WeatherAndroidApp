@@ -30,12 +30,15 @@ class SettingsFragment : BaseFragment() {
     override fun Content() {
         val state by viewModel.state.collectAsStateWithLifecycle()
 
-        LaunchedEffect(viewLifecycleOwner) {
-            viewModel.uiEffect.collect {
-                when(it){
-                    SettingsUiEffect.OnBack -> onBackAction()
+        LaunchedEffect(state.effect) {
+            when (state.effect) {
+                SettingsUiEffect.OnBack -> {
+                    onBackAction()
+                    viewModel.onAction(SettingsUiAction.EffectHandled)
                 }
+                null -> Unit
             }
+
         }
 
         SettingsScreen(

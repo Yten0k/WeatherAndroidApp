@@ -18,3 +18,7 @@ fun SettingsUiState.selectTemperatureNWindSpeedUnit(
         windSpeedUnit = windSpeedUnit)
 
 fun SettingsUiState.endLaunchWithError(e : Throwable) : SettingsUiState = copy(error = e.toString())
+
+fun SettingsUiState.goToBack() : SettingsUiState = copy(effect = SettingsUiEffect.OnBack)
+
+fun SettingsUiState.effectHandled() : SettingsUiState = copy(effect = null)

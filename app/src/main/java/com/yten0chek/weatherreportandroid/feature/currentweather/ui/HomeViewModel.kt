@@ -13,7 +13,7 @@ private const val DEFAULT_LONGITUDE = 60.5833
 class HomeViewModel(
     private val weatherRepository: WeatherRepository,
 ) :
-    BaseViewModel<HomeUiState, HomeUiAction, HomeUiEffect>() {
+    BaseViewModel<HomeUiState, HomeUiAction>() {
 
     init {
         refresh()
@@ -32,8 +32,9 @@ class HomeViewModel(
     override fun onAction(action: HomeUiAction) {
         when (action) {
             HomeUiAction.UiRefreshAction -> refresh()
-            HomeUiAction.UiOpenCitySelectionAction -> mutableUiEffect.tryEmit(HomeUiEffect.OnCitySelect)
-            HomeUiAction.UiBackAction -> mutableUiEffect.tryEmit(HomeUiEffect.OnSettings)
+            HomeUiAction.UiOpenCitySelectionAction -> mutableState.update { it.goToCitySelect() }
+            HomeUiAction.UiBackAction -> mutableState.update { it.goToSettings() }
+            HomeUiAction.EffectHandled -> mutableState.update { it.effectHandled() }
         }
     }
 

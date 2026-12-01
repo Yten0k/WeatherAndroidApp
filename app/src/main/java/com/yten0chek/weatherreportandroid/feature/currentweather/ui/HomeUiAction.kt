@@ -6,4 +6,5 @@ sealed interface HomeUiAction : BaseUiAction {
     data object UiOpenCitySelectionAction : HomeUiAction
     data object UiRefreshAction : HomeUiAction
     data object UiBackAction : HomeUiAction
+    data object EffectHandled : HomeUiAction
 }

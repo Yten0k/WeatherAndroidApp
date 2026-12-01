@@ -9,4 +9,5 @@ data class HomeUiState(
     val temperature: String,
     val windSpeed: String,
     val weatherSummary : String,
+    val effect : HomeUiEffect? = null,
 ) : BaseUiState

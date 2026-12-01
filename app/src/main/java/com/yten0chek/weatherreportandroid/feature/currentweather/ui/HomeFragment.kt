@@ -39,12 +39,18 @@ class HomeFragment : BaseFragment() {
         )
         val state by viewModel.state.collectAsStateWithLifecycle()
 
-        LaunchedEffect(viewLifecycleOwner) {
-            viewModel.uiEffect.collect {
-                when(it){
-                    HomeUiEffect.OnSettings -> openSettings()
-                    HomeUiEffect.OnCitySelect -> openCitySelection()
+        LaunchedEffect(state.effect) {
+            when (state.effect) {
+                HomeUiEffect.OnSettings -> {
+                    openSettings()
+                    viewModel.onAction(HomeUiAction.EffectHandled)
                 }
+
+                HomeUiEffect.OnCitySelect -> {
+                    openCitySelection()
+                    viewModel.onAction(HomeUiAction.EffectHandled)
+                }
+                null -> Unit
             }
         }
 
@@ -58,7 +64,7 @@ class HomeFragment : BaseFragment() {
 
     }
 
-    private fun openSettings(){
+    private fun openSettings() {
         parentFragmentManager.beginTransaction()
             .setReorderingAllowed(true)
             .replace(R.id.fragment_container, SettingsFragment())

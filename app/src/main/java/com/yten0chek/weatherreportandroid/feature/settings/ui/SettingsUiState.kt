@@ -8,4 +8,5 @@ data class SettingsUiState(
     val error: String? = null,
     val windSpeedUnit : WindSpeedUnit,
     val temperatureUnit : TemperatureUnit,
+    val effect: SettingsUiEffect? = null,
 ) : BaseUiState

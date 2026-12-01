@@ -26,3 +26,9 @@ fun HomeUiState.endLoadingWithData(
         windSpeed = "Ветер: $windSpeed м/с",
     )
 
+fun HomeUiState.goToSettings() : HomeUiState = copy(effect = HomeUiEffect.OnSettings)
+
+fun HomeUiState.goToCitySelect() : HomeUiState = copy(effect = HomeUiEffect.OnCitySelect)
+
+fun HomeUiState.effectHandled() : HomeUiState = copy(effect = null)
+

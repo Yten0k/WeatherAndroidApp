@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 class SettingsViewModel(
     private val repository: SettingsRepository,
 ) :
-    BaseViewModel<SettingsUiState, SettingsUiAction, SettingsUiEffect>() {
+    BaseViewModel<SettingsUiState, SettingsUiAction>() {
     init {
         getUnits()
     }
@@ -27,7 +27,10 @@ class SettingsViewModel(
 
     override fun onAction(action: SettingsUiAction) {
         when (action) {
-            SettingsUiAction.UiBackAction -> mutableUiEffect.tryEmit(SettingsUiEffect.OnBack)
+            SettingsUiAction.UiBackAction -> mutableState.update { it.goToBack() }
+
+            SettingsUiAction.EffectHandled -> mutableState.update { it.effectHandled() }
+
 
             is SettingsUiAction.UiWindSpeedSelect -> {
                 mutableState.update {

@@ -5,9 +5,10 @@ import com.yten0chek.weatherreportandroid.feature.settings.domain.model.Temperat
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
 
 sealed interface SettingsUiAction : BaseUiAction {
-    data class UiWindSpeedSelect (val unit : WindSpeedUnit) : SettingsUiAction
+    data class UiWindSpeedSelect(val unit: WindSpeedUnit) : SettingsUiAction
 
-    data class UiTemperatureUnitSelect(val unit : TemperatureUnit) : SettingsUiAction
+    data class UiTemperatureUnitSelect(val unit: TemperatureUnit) : SettingsUiAction
 
     data object UiBackAction : SettingsUiAction
+    data object EffectHandled : SettingsUiAction
 }
