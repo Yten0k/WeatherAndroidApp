@@ -1,14 +1,11 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
-import android.content.Context
 import com.yten0chek.weatherreportandroid.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.yten0chek.weatherreportandroid.App
 import com.yten0chek.weatherreportandroid.core.network.retrofit
 import com.yten0chek.weatherreportandroid.core.presentation.BaseFragment
 import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.WeatherApi
@@ -16,20 +13,13 @@ import com.yten0chek.weatherreportandroid.feature.currentweather.data.repository
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.repository.WeatherRepository
 import com.yten0chek.weatherreportandroid.feature.settings.ui.SettingsFragment
 import retrofit2.create
-import javax.inject.Inject
 
 class HomeFragment : BaseFragment() {
 
-    @Inject
-    lateinit var homeViewModelFactory: HomeViewModelFactory
+    private val weatherRepository: WeatherRepository =
+        WeatherRepositoryImpl(retrofit.create<WeatherApi>())
+    private val homeViewModelFactory = HomeViewModelFactory(repository = weatherRepository)
 
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-
-        (context.applicationContext as App)
-            .appComponent
-            .inject(this)
-    }
 
     @Composable
     override fun Content() {
