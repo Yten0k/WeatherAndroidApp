@@ -5,7 +5,7 @@ import com.yten0chek.weatherreportandroid.app.di.AppComponent
 import com.yten0chek.weatherreportandroid.app.di.DaggerAppComponent
 
 class App : Application() {
-    lateinit var appComponent: AppComponent
+    var appComponent: AppComponent? = null
 
     override fun onCreate() {
         super.onCreate()

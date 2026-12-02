@@ -21,9 +21,10 @@ class HomeFragment : BaseFragment() {
     override fun onAttach(context: Context) {
         super.onAttach(context)
 
+
         (context.applicationContext as App)
-            .appComponent
-            .inject(this)
+                .appComponent
+                ?.inject(this)
     }
 
     @Composable
