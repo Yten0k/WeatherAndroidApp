@@ -1,4 +1,4 @@
-package com.yten0chek.weatherreportandroid.feature.currentweather.di
+package com.yten0chek.weatherreportandroid.core.di
 
 import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.WeatherApi
 import dagger.Module
@@ -35,7 +35,7 @@ class NetworkModule {
     }
 
     @Provides
-    fun provideJson(): Json = Json{ ignoreUnknownKeys = true }
+    fun provideJson(): Json = Json { ignoreUnknownKeys = true }
 
     @Provides
     fun provideConverterFactory(json: Json) : Converter.Factory{
@@ -43,8 +43,7 @@ class NetworkModule {
 
     }
 
-
     @Provides
-    fun provideWeatherApi(retrofit: Retrofit): WeatherApi =
+    fun provideApi(retrofit: Retrofit): WeatherApi =
         retrofit.create(WeatherApi::class.java)
 }

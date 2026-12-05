@@ -8,8 +8,11 @@ import com.yten0chek.weatherreportandroid.feature.settings.domain.model.Settings
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.repository.SettingsRepository
+import javax.inject.Inject
 
-class SettingsRepositoryImpl(private val localDataStore: LocalDataStore) : SettingsRepository {
+class SettingsRepositoryImpl @Inject constructor(
+    private val localDataStore: LocalDataStore
+) : SettingsRepository {
     override suspend fun getUnits(): SettingsUnits {
         return localDataStore.getUnits().toDomain()
     }

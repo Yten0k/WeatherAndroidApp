@@ -5,10 +5,13 @@ import com.yten0chek.weatherreportandroid.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.yten0chek.weatherreportandroid.App
 import com.yten0chek.weatherreportandroid.core.presentation.BaseFragment
+import com.yten0chek.weatherreportandroid.feature.currentweather.di.DaggerWeatherComponent
 import com.yten0chek.weatherreportandroid.feature.settings.ui.SettingsFragment
 import javax.inject.Inject
 
@@ -16,23 +19,27 @@ import javax.inject.Inject
 class HomeFragment : BaseFragment() {
 
     @Inject
-    lateinit var homeViewModelFactory: HomeViewModelFactory
+    lateinit var homeViewModelFactory: HomeViewModelAssistedFactory
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
 
+        val appComponent = checkNotNull(
+            (context.applicationContext as App).appComponent
+        )
 
-        (context.applicationContext as App)
-                .appComponent
-                ?.inject(this)
+        DaggerWeatherComponent.factory()
+            .create(appComponent)
+            .inject(this)
     }
+
 
     @Composable
     override fun Content() {
-
         val viewModel: HomeViewModel = viewModel(
-            factory = homeViewModelFactory.homeViewModelFactory()
+            factory = homeViewModelFactory.create("Екатеринбург")
         )
+
         val state by viewModel.state.collectAsStateWithLifecycle()
 
         LaunchedEffect(state.effect) {

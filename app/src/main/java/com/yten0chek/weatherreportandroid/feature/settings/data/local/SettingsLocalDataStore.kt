@@ -8,9 +8,12 @@ import com.yten0chek.weatherreportandroid.feature.settings.data.local.dto.Settin
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
 
-class SettingsLocalDataStore(private val context: Context) : LocalDataStore {
+class SettingsLocalDataStore @Inject constructor(
+    private val context: Context
+) : LocalDataStore {
 
     val settingsFlow: Flow<SettingsUnitsDto> = context.dataStore.data.map { preferences ->
         SettingsUnitsDto(
