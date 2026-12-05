@@ -28,14 +28,11 @@ class SettingsFragment : BaseFragment() {
     override fun onAttach(context: Context) {
         super.onAttach(context)
 
-        val appComponent = checkNotNull(
-            (context.applicationContext as App).appComponent
-        )
-
-        DaggerSettingsComponent.factory()
-            .create(appComponent)
-            .inject(this)
-
+        (context.applicationContext as App).appComponent?.let {
+            DaggerSettingsComponent.factory()
+                .create(it)
+                .inject(this)
+        }?: throw IllegalStateException()
     }
 
     private val viewModel: SettingsViewModel by viewModels {

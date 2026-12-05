@@ -24,13 +24,12 @@ class HomeFragment : BaseFragment() {
     override fun onAttach(context: Context) {
         super.onAttach(context)
 
-        val appComponent = checkNotNull(
-            (context.applicationContext as App).appComponent
-        )
 
-        DaggerWeatherComponent.factory()
-            .create(appComponent)
-            .inject(this)
+        (requireActivity().application as App).appComponent?.let {
+            DaggerWeatherComponent.factory()
+                .create(it)
+                .inject(this)
+        }?: throw IllegalStateException()
     }
 
 
