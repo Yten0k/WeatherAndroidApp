@@ -15,6 +15,7 @@ import com.yten0chek.weatherreportandroid.feature.currentweather.di.DaggerWeathe
 import com.yten0chek.weatherreportandroid.feature.settings.ui.SettingsFragment
 import javax.inject.Inject
 
+private const val DEFAULT_CITY = "Екатеринбург"
 
 class HomeFragment : BaseFragment() {
 
@@ -36,7 +37,7 @@ class HomeFragment : BaseFragment() {
     @Composable
     override fun Content() {
         val viewModel: HomeViewModel = viewModel(
-            factory = homeViewModelFactory.create("Екатеринбург")
+            factory = homeViewModelFactory.create(DEFAULT_CITY)
         )
 
         val state by viewModel.state.collectAsStateWithLifecycle()

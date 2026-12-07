@@ -1,6 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.settings.di
 
 import androidx.lifecycle.ViewModel
+import com.yten0chek.weatherreportandroid.core.presentation.ViewModelKey
 import com.yten0chek.weatherreportandroid.feature.settings.data.local.LocalDataStore
 import com.yten0chek.weatherreportandroid.feature.settings.data.local.SettingsLocalDataStore
 import com.yten0chek.weatherreportandroid.feature.settings.data.repository.SettingsRepositoryImpl
@@ -10,6 +11,7 @@ import dagger.Binds
 import dagger.Module
 import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
+import javax.inject.Singleton
 
 @Module
 interface SettingsModule {
@@ -19,6 +21,7 @@ interface SettingsModule {
         impl : SettingsRepositoryImpl
     ) : SettingsRepository
 
+    @Singleton
     @Binds
     fun bindLocalStore(
         impl : SettingsLocalDataStore
@@ -26,8 +29,8 @@ interface SettingsModule {
 
     @Binds
     @IntoMap
-    @ClassKey(SettingsViewModel::class)
-    fun bindViewModel(
+    @ViewModelKey(SettingsViewModel::class)
+    fun bindSettingsViewModel(
         impl : SettingsViewModel
     ) : ViewModel
 }
