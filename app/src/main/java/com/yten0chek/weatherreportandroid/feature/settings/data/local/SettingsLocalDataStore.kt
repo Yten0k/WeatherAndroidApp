@@ -5,12 +5,17 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.yten0chek.weatherreportandroid.feature.settings.data.local.dto.SettingsUnitsDto
+import com.yten0chek.weatherreportandroid.feature.settings.di.SettingsScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
 
-class SettingsLocalDataStore(private val context: Context) : LocalDataStore {
+@SettingsScope
+class SettingsLocalDataStore @Inject constructor(
+    private val context: Context
+) : LocalDataStore {
 
     val settingsFlow: Flow<SettingsUnitsDto> = context.dataStore.data.map { preferences ->
         SettingsUnitsDto(

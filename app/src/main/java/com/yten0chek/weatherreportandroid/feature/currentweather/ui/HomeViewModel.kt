@@ -12,18 +12,20 @@ private const val DEFAULT_LONGITUDE = 60.5833
 
 class HomeViewModel(
     private val weatherRepository: WeatherRepository,
+    private val city : String,
 ) :
     BaseViewModel<HomeUiState, HomeUiAction>() {
 
     init {
+        mutableState.update { it.putCity(city) }
         refresh()
     }
 
     override fun getInitialUiState(): HomeUiState {
         return HomeUiState(
             isLoading = false,
-            city = "Екатеринбург",
             temperature = "—",
+            city = "",
             windSpeed = "Ветер: —",
             weatherSummary = "Нет данных",
         )

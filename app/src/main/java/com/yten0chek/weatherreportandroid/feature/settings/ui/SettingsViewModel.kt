@@ -9,11 +9,11 @@ import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpee
 import com.yten0chek.weatherreportandroid.feature.settings.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class SettingsViewModel(
+class SettingsViewModel @Inject constructor(
     private val repository: SettingsRepository,
-) :
-    BaseViewModel<SettingsUiState, SettingsUiAction>() {
+) : BaseViewModel<SettingsUiState, SettingsUiAction>() {
     init {
         getUnits()
     }

@@ -10,20 +10,33 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.yten0chek.weatherreportandroid.App
 import com.yten0chek.weatherreportandroid.core.presentation.BaseFragment
+import com.yten0chek.weatherreportandroid.core.presentation.ViewModelFactory
 import com.yten0chek.weatherreportandroid.feature.settings.data.local.LocalDataStore
 import com.yten0chek.weatherreportandroid.feature.settings.data.local.SettingsLocalDataStore
 import com.yten0chek.weatherreportandroid.feature.settings.data.repository.SettingsRepositoryImpl
+import com.yten0chek.weatherreportandroid.feature.settings.di.DaggerSettingsComponent
 import com.yten0chek.weatherreportandroid.feature.settings.domain.repository.SettingsRepository
+import javax.inject.Inject
 
 class SettingsFragment : BaseFragment() {
 
-    private val viewModel: SettingsViewModel by viewModels {
-        val localDataStore =
-            SettingsLocalDataStore(requireContext().applicationContext)
-        val repository = SettingsRepositoryImpl(localDataStore)
+    @Inject
+    lateinit var viewModelFactory: ViewModelFactory
 
-        settingsViewModelFactory(repository)
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+
+        (context.applicationContext as App).appComponent?.let {
+            DaggerSettingsComponent.factory()
+                .create(it)
+                .inject(this)
+        }?: throw IllegalStateException()
+    }
+
+    private val viewModel: SettingsViewModel by viewModels {
+        viewModelFactory
     }
 
     @Composable

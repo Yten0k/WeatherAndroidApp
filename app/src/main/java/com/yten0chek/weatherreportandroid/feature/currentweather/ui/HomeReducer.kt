@@ -1,5 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
+fun HomeUiState.putCity(city : String) : HomeUiState = copy(city = city)
+
 fun HomeUiState.startLoading() : HomeUiState =
     copy(isLoading = true, error = null)
 
