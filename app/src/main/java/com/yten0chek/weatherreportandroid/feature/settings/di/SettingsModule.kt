@@ -21,8 +21,8 @@ interface SettingsModule {
         impl : SettingsRepositoryImpl
     ) : SettingsRepository
 
-    @Singleton
     @Binds
+    @SettingsScope
     fun bindLocalStore(
         impl : SettingsLocalDataStore
     ) : LocalDataStore
