@@ -34,12 +34,13 @@ class HomeFragment() : BaseFragment() {
         }?: throw IllegalStateException()
     }
 
+    private val viewModel: HomeViewModel by viewModels {
+        homeViewModelFactory.create(city = city)
+    }
 
     @Composable
     override fun Content() {
-        val viewModel: HomeViewModel = viewModel(
-            factory = homeViewModelFactory.create(city = city)
-        )
+
 
         val state by viewModel.state.collectAsStateWithLifecycle()
 
