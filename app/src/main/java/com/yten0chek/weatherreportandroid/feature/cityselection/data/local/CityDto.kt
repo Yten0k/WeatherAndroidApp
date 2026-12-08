@@ -1,4 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.data.local
 
-class CityDto {
-}
+data class CityDto (
+    val name: String?,
+    val latitude: Double?,
+    val longitude: Double?,
+)

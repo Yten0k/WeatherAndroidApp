@@ -2,6 +2,7 @@ package com.yten0chek.weatherreportandroid.app.di
 
 import android.content.Context
 import com.yten0chek.weatherreportandroid.core.di.NetworkModule
+import com.yten0chek.weatherreportandroid.feature.cityselection.di.CitySelectionDependencies
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.WeatherExternalDependencies
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.WeatherModule
 import com.yten0chek.weatherreportandroid.feature.currentweather.ui.HomeFragment
@@ -16,11 +17,12 @@ import javax.inject.Singleton
         NetworkModule::class,
     ]
 )
-interface AppComponent : SettingsExternalDependencies, WeatherExternalDependencies{
+interface AppComponent : SettingsExternalDependencies, WeatherExternalDependencies,
+    CitySelectionDependencies {
     @Component.Factory
-    interface Factory{
+    interface Factory {
         fun create(
             @BindsInstance context: Context
-        ) : AppComponent
+        ): AppComponent
     }
 }

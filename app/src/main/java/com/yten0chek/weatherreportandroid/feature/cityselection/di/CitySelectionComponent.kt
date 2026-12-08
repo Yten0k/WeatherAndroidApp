@@ -1,4 +1,20 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.di
 
-class CitySelectionComponent {
+import com.yten0chek.weatherreportandroid.feature.cityselection.domain.repository.CitySelectionRepository
+import dagger.Component
+
+@Component(
+    modules = [CitySelectionModule::class],
+    dependencies = [CitySelectionDependencies::class]
+)
+interface CitySelectionComponent {
+
+    val citySelectionRepository: CitySelectionRepository
+
+    @Component.Factory
+    interface Factory{
+        fun create(
+            dependencies: CitySelectionDependencies
+        ) : CitySelectionComponent
+    }
 }

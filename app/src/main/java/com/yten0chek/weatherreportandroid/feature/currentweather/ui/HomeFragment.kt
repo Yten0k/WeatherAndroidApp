@@ -17,8 +17,22 @@ import javax.inject.Inject
 
 class HomeFragment() : BaseFragment() {
 
-    private val city : String
-        get() = requireArguments().getString("city")?: throw IllegalArgumentException()
+    private val city: String
+        get() = requireArguments().getString("city") ?: throw IllegalArgumentException()
+
+    private val latitude: Double
+        get() {
+            val args = requireArguments()
+            require(args.containsKey("latitude")) { "Не передана широта" }
+            return args.getDouble("latitude")
+        }
+
+    private val longitude: Double
+        get() {
+            val args = requireArguments()
+            require(args.containsKey("longitude")) { "Не передана долгота" }
+            return args.getDouble("longitude")
+        }
 
     @Inject
     lateinit var homeViewModelFactory: HomeViewModelAssistedFactory
@@ -31,11 +45,15 @@ class HomeFragment() : BaseFragment() {
             DaggerWeatherComponent.factory()
                 .create(it)
                 .inject(this)
-        }?: throw IllegalStateException()
+        } ?: throw IllegalStateException()
     }
 
     private val viewModel: HomeViewModel by viewModels {
-        homeViewModelFactory.create(city = city)
+        homeViewModelFactory.create(
+            city = city,
+            latitude = latitude,
+            longitude = longitude
+        )
     }
 
     @Composable
@@ -55,6 +73,7 @@ class HomeFragment() : BaseFragment() {
                     openCitySelection()
                     viewModel.onAction(HomeUiAction.EffectHandled)
                 }
+
                 null -> Unit
             }
         }

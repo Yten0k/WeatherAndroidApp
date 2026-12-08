@@ -1,4 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.di
 
-class CitySelectionDependencies {
+import android.content.Context
+
+interface CitySelectionDependencies {
+    val context : Context
 }
