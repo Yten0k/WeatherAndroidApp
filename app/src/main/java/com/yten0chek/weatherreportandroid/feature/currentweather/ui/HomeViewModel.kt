@@ -28,6 +28,7 @@ class HomeViewModel(
             city = "",
             windSpeed = "Ветер: —",
             weatherSummary = "Нет данных",
+            precipitation = "Нет данных"
         )
     }
 
@@ -52,13 +53,16 @@ class HomeViewModel(
                 it.startLoading()
             }
             val weather = weatherRepository.getWeather(DEFAULT_LATITUDE, DEFAULT_LONGITUDE)
+            val dayWeather = weatherRepository.getHourlyWeather(DEFAULT_LATITUDE, DEFAULT_LONGITUDE)
             mutableState.update {
                 it.endLoadingWithData(
-                    temperature = weather.temperature.toInt(),
+                    temperature = weather.temperature,
                     windSpeed = weather.windSpeed,
-                    temperatureMax = weather.temperatureMax.toInt(),
-                    temperatureMin = weather.temperatureMin.toInt(),
-                    weather = weather.weather
+                    temperatureMax = weather.temperatureMax,
+                    temperatureMin = weather.temperatureMin,
+                    weather = weather.weather,
+                    precipitation = weather.precipitation,
+                    dayPartsWeather = dayWeather.dayWeather
                 )
             }
         }
