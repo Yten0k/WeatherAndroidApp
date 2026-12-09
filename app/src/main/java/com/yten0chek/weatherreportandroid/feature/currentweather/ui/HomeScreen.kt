@@ -41,6 +41,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayPart
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
 
 @Composable
 fun HomeScreen(
@@ -64,6 +66,7 @@ fun HomeScreen(
                 TopHomeBar(
                     state.city,
                     state.isLoading,
+                    state.temperatureUnit,
                     onAction
                 )
             },
@@ -83,6 +86,7 @@ fun HomeScreen(
                     weatherSummary = state.weatherSummary,
                     windSpeed = state.windSpeed,
                     precipitation = state.precipitation,
+                    windSpeedUnit = state.windSpeedUnit,
                     onAction = onAction,
                 )
 
@@ -117,6 +121,7 @@ fun HomeScreen(
 fun TopHomeBar(
     city: String,
     isLoading: Boolean,
+    temperatureUnit : TemperatureUnit,
     onAction: (HomeUiAction) -> Unit
 ) {
 
@@ -143,7 +148,11 @@ fun TopHomeBar(
             }
         }
 
+
+
         Row() {
+            TemperatureUnitText(temperatureUnit)
+
             Text(
                 text = stringResource(R.string.city_selection),
                 fontSize = 24.sp,
@@ -169,13 +178,32 @@ fun TopHomeBar(
 }
 
 @Composable
+fun TemperatureUnitText(temperatureUnit: TemperatureUnit){
+    when(temperatureUnit){
+        TemperatureUnit.CELSIUS -> {}
+        TemperatureUnit.FAHRENHEIT -> Text(
+            text = stringResource(R.string.fahrenheit_symbol),
+            fontSize = 24.sp,
+            lineHeight = 36.sp,
+            modifier = Modifier.padding(horizontal = 6.dp),
+        )
+    }
+}
+
+@Composable
 fun MainContent(
     temperature: String,
     weatherSummary: String,
     windSpeed: String,
     precipitation : String,
+    windSpeedUnit: WindSpeedUnit,
     onAction: (HomeUiAction) -> Unit,
 ) {
+
+    val windSpeedUnitString = when(windSpeedUnit){
+        WindSpeedUnit.KILOMETERS_PER_HOUR -> stringResource(R.string.kilometers_per_hour)
+        WindSpeedUnit.METERS_PER_SECOND -> stringResource(R.string.meters_per_second)
+    }
 
     Column(
         modifier = Modifier
@@ -208,7 +236,7 @@ fun MainContent(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = windSpeed,
+            text = windSpeed + windSpeedUnitString,
             fontSize = 20.sp,
             color = MaterialTheme.colorScheme.onBackground
         )

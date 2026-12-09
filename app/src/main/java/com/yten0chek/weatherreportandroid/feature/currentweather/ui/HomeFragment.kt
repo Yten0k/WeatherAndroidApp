@@ -48,6 +48,11 @@ class HomeFragment() : BaseFragment() {
         } ?: throw IllegalStateException()
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.onAction(HomeUiAction.UiRefreshAction)
+    }
+
     private val viewModel: HomeViewModel by viewModels {
         homeViewModelFactory.create(
             city = city,

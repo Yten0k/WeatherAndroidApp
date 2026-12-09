@@ -6,6 +6,7 @@ import com.yten0chek.weatherreportandroid.feature.cityselection.di.CitySelection
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.WeatherExternalDependencies
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.WeatherModule
 import com.yten0chek.weatherreportandroid.feature.currentweather.ui.HomeFragment
+import com.yten0chek.weatherreportandroid.feature.settings.di.SettingsDataModule
 import com.yten0chek.weatherreportandroid.feature.settings.di.SettingsExternalDependencies
 import dagger.BindsInstance
 import dagger.Component
@@ -15,6 +16,7 @@ import javax.inject.Singleton
     modules = [
         WeatherModule::class,
         NetworkModule::class,
+        SettingsDataModule::class,
     ]
 )
 interface AppComponent : SettingsExternalDependencies, WeatherExternalDependencies,

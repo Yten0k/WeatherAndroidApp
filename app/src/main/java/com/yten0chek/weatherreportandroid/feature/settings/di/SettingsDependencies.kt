@@ -1,7 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.settings.di
 
-import android.content.Context
+import com.yten0chek.weatherreportandroid.feature.settings.domain.repository.SettingsRepository
 
 interface SettingsExternalDependencies {
-    val context : Context
+    val settingsRepository: SettingsRepository
 }

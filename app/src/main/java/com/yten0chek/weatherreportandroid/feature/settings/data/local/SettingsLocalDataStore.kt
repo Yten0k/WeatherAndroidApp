@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 
-@SettingsScope
 class SettingsLocalDataStore @Inject constructor(
     private val context: Context
 ) : LocalDataStore {

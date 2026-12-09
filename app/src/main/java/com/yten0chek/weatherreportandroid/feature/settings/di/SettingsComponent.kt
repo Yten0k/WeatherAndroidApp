@@ -13,9 +13,9 @@ interface SettingsComponent {
     fun inject(fragment: SettingsFragment)
 
     @Component.Factory
-    interface Factory{
+    interface Factory {
         fun create(
             dependencies: SettingsExternalDependencies
-        ) : SettingsComponent
+        ): SettingsComponent
     }
 }
