@@ -4,11 +4,9 @@ import com.yten0chek.weatherreportandroid.feature.cityselection.data.local.CityD
 import com.yten0chek.weatherreportandroid.feature.cityselection.domain.model.City
 
 fun CityDto.toDomain(): City? {
-    if(this.name == null && this.latitude == null && this.longitude == null)
-        return null
-    return City(
-        name = this.name?: throw IllegalStateException("invalid default save"),
-        latitude = this.latitude?: throw IllegalStateException("invalid default save"),
-        longitude = this.longitude?: throw IllegalStateException("invalid default save")
+    return if (name == null && latitude == null && longitude == null) null else City(
+        name = checkNotNull(name),
+        latitude = checkNotNull(latitude),
+        longitude = checkNotNull(longitude)
     )
 }

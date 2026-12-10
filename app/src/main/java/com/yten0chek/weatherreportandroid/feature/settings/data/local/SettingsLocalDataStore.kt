@@ -16,7 +16,7 @@ class SettingsLocalDataStore @Inject constructor(
     private val context: Context
 ) : LocalDataStore {
 
-    val settingsFlow: Flow<SettingsUnitsDto> = context.dataStore.data.map { preferences ->
+    private val settingsFlow: Flow<SettingsUnitsDto> = context.dataStore.data.map { preferences ->
         SettingsUnitsDto(
             temperature = preferences[temperatureKey],
             windSpeed = preferences[windSpeedKey]

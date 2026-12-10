@@ -1,5 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.di
 
+import com.yten0chek.weatherreportandroid.MainActivity
 import com.yten0chek.weatherreportandroid.feature.cityselection.domain.repository.CitySelectionRepository
 import dagger.Component
 
@@ -9,8 +10,7 @@ import dagger.Component
 )
 interface CitySelectionComponent {
 
-    val citySelectionRepository: CitySelectionRepository
-
+    fun inject(activity: MainActivity)
     @Component.Factory
     interface Factory{
         fun create(

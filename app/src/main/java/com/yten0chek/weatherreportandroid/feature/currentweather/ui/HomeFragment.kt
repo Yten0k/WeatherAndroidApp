@@ -18,7 +18,7 @@ import javax.inject.Inject
 class HomeFragment() : BaseFragment() {
 
     private val city: String
-        get() = requireArguments().getString("city") ?: throw IllegalArgumentException()
+        get() = checkNotNull(requireArguments().getString("city"))
 
     private val latitude: Double
         get() {
@@ -42,10 +42,12 @@ class HomeFragment() : BaseFragment() {
 
 
         (requireActivity().application as App).appComponent?.let {
-            DaggerWeatherComponent.factory()
-                .create(it)
-                .inject(this)
-        } ?: throw IllegalStateException()
+            checkNotNull(
+                DaggerWeatherComponent.factory()
+                    .create(it)
+                    .inject(this)
+            )
+        }
     }
 
     override fun onResume() {

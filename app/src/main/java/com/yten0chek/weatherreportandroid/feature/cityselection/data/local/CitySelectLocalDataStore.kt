@@ -13,7 +13,7 @@ class CitySelectLocalDataStore @Inject constructor(
     private val context: Context
 ) : LocalDataStoreCitySelect {
 
-    val citySelectFlow: Flow<CityDto> = context.dataStore.data.map { preferences ->
+    private val citySelectFlow: Flow<CityDto> = context.dataStore.data.map { preferences ->
         CityDto(
             name = preferences[defaultCityName],
             latitude = preferences[defaultCityLatitude],

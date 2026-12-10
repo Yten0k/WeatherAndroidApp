@@ -27,11 +27,6 @@ fun WeatherResponseDto.toDomain(): Weather {
 
 fun HourlyWeatherResponseDto.toDomain(): DayWeather {
     val hourly = this.hourly
-    if (hourly.time.size != hourly.weatherCode.size ||
-        hourly.time.size != hourly.temperature.size
-    )
-        throw IllegalStateException("List size conflict")
-
 
     return DayWeather(
         dayWeather = listOf(

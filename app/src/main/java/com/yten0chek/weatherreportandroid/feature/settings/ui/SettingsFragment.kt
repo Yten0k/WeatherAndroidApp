@@ -29,10 +29,12 @@ class SettingsFragment : BaseFragment() {
         super.onAttach(context)
 
         (context.applicationContext as App).appComponent?.let {
-            DaggerSettingsComponent.factory()
-                .create(it)
-                .inject(this)
-        }?: throw IllegalStateException()
+            checkNotNull(
+                DaggerSettingsComponent.factory()
+                    .create(it)
+                    .inject(this)
+            )
+        }
     }
 
     private val viewModel: SettingsViewModel by viewModels {
