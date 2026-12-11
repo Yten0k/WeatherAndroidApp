@@ -15,7 +15,13 @@
     <string name="wind_speed">Скорость ветра</string>
     <string name="celsius">Цельсии (°C)</string>
     <string name="fahrenheit">Фаренгейты (°F)</string>
+    <string name="fahrenheit_symbol">°F</string>
     <string name="kilometers_per_hour">км/ч</string>
     <string name="meters_per_second">м/с</string>
     <string name="settings">⚙︎</string>
+    <string name="morning_time">"04:00\n–\n12:00"</string>
+    <string name="day_time">"12:00\n–\n17:00"</string>
+    <string name="evening_time">"17:00\n–\n23:00"</string>
+    <string name="night_time">"23:00\n–\n04:00"</string>
+    <string name="nontypical_error">Неидентефицированная ошибка</string>
 </resources>

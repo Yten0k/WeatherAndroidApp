@@ -5,20 +5,23 @@ import com.yten0chek.weatherreportandroid.core.presentation.BaseViewModel
 import com.yten0chek.weatherreportandroid.core.presentation.launch
 import com.yten0chek.weatherreportandroid.core.presentation.launchSafe
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.repository.WeatherRepository
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
+import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
+import com.yten0chek.weatherreportandroid.feature.settings.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.update
 
-private const val DEFAULT_LATITUDE = 56.8333
-private const val DEFAULT_LONGITUDE = 60.5833
 
 class HomeViewModel(
     private val weatherRepository: WeatherRepository,
-    private val city : String,
+    private val settingsRepository: SettingsRepository,
+    private val city: String,
+    private val latitude: Double,
+    private val longitude: Double,
 ) :
     BaseViewModel<HomeUiState, HomeUiAction>() {
 
     init {
         mutableState.update { it.putCity(city) }
-        refresh()
     }
 
     override fun getInitialUiState(): HomeUiState {
@@ -28,6 +31,9 @@ class HomeViewModel(
             city = "",
             windSpeed = "Ветер: —",
             weatherSummary = "Нет данных",
+            temperatureUnit = TemperatureUnit.CELSIUS,
+            windSpeedUnit = WindSpeedUnit.KILOMETERS_PER_HOUR,
+            precipitation = "Нет данных"
         )
     }
 
@@ -48,17 +54,31 @@ class HomeViewModel(
                 }
             }
         ) {
+
             mutableState.update {
                 it.startLoading()
             }
-            val weather = weatherRepository.getWeather(DEFAULT_LATITUDE, DEFAULT_LONGITUDE)
+
+            val settingsResponse = settingsRepository.getUnits()
+            val weather = weatherRepository.getWeather(latitude, longitude)
+            val dayWeather = weatherRepository.getHourlyWeather(latitude, longitude)
+
+            mutableState.update {
+                it.putUnits(
+                    temperatureUnit = settingsResponse.temperatureUnit,
+                    windSpeedUnit = settingsResponse.windSpeedUnit,
+                )
+            }
+
             mutableState.update {
                 it.endLoadingWithData(
-                    temperature = weather.temperature.toInt(),
+                    temperature = weather.temperature,
                     windSpeed = weather.windSpeed,
-                    temperatureMax = weather.temperatureMax.toInt(),
-                    temperatureMin = weather.temperatureMin.toInt(),
-                    weather = weather.weather
+                    temperatureMax = weather.temperatureMax,
+                    temperatureMin = weather.temperatureMin,
+                    weather = weather.weather,
+                    precipitation = weather.precipitation,
+                    dayPartsWeather = dayWeather.dayWeather
                 )
             }
         }
