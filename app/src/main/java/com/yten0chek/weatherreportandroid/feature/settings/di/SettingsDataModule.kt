@@ -1,6 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.settings.di
 
-import com.yten0chek.weatherreportandroid.feature.settings.data.local.LocalDataStore
+import com.yten0chek.weatherreportandroid.feature.settings.data.local.LocalDataStoreSettings
 import com.yten0chek.weatherreportandroid.feature.settings.data.local.SettingsLocalDataStore
 import com.yten0chek.weatherreportandroid.feature.settings.data.repository.SettingsRepositoryImpl
 import com.yten0chek.weatherreportandroid.feature.settings.domain.repository.SettingsRepository
@@ -17,5 +17,5 @@ interface SettingsDataModule {
     @Binds
     fun bindLocalStore(
         impl : SettingsLocalDataStore
-    ) : LocalDataStore
+    ) : LocalDataStoreSettings
 }

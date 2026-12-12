@@ -11,11 +11,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.yten0chek.weatherreportandroid.App
 import com.yten0chek.weatherreportandroid.core.presentation.BaseFragment
+import com.yten0chek.weatherreportandroid.feature.citieslist.ui.CitiesListFragment
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.DaggerWeatherComponent
 import com.yten0chek.weatherreportandroid.feature.settings.ui.SettingsFragment
 import javax.inject.Inject
 
-class HomeFragment() : BaseFragment() {
+class HomeFragment : BaseFragment() {
 
     private val city: String
         get() = checkNotNull(requireArguments().getString("city"))
@@ -92,7 +93,11 @@ class HomeFragment() : BaseFragment() {
     }
 
     private fun openCitySelection() {
-
+        parentFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .replace(R.id.fragment_container, CitiesListFragment())
+            .addToBackStack(null)
+            .commit()
     }
 
     private fun openSettings() {

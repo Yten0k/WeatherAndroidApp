@@ -1,4 +1,8 @@
 package com.yten0chek.weatherreportandroid.feature.citieslist.di
 
-class GeocodingDependencies {
+import com.yten0chek.weatherreportandroid.feature.citieslist.domain.repository.GeocodingRepository
+
+interface GeocodingDependencies {
+
+    val geocodingRepository : GeocodingRepository
 }

@@ -35,17 +35,17 @@ fun HomeUiState.endLoadingWithData(
 ): HomeUiState =
     copy(
         isLoading = false,
-        temperature = "${(temperature * this.temperatureUnit.temperatureParser()).toInt()}°",
+        temperature = "${(this.temperatureUnit.temperatureParser(temperature)).toInt()}°",
         weatherSummary =
-            "$weather ${(temperatureMax * this.temperatureUnit.temperatureParser()).toInt()}°" +
-                    "/${(temperatureMin * this.temperatureUnit.temperatureParser()).toInt()}°",
+            "$weather ${(this.temperatureUnit.temperatureParser(temperatureMax)).toInt()}°" +
+                    "/${(this.temperatureUnit.temperatureParser(temperatureMin)).toInt()}°",
         windSpeed = "Ветер: ${windSpeed * this.windSpeedUnit.windSpeedParser()} ",
         precipitation = "Уровень осадков: $precipitation мм",
         dayPartsWeather = dayPartsWeather.map { part ->
             PartsWeather(
                 time = part.time,
-                temperatureMax = "${(part.temperatureMax * this.temperatureUnit.temperatureParser()).toInt()}°",
-                temperatureMin = "${(part.temperatureMin * this.temperatureUnit.temperatureParser()).toInt()}°",
+                temperatureMax = "${(this.temperatureUnit.temperatureParser(part.temperatureMax )).toInt()}°",
+                temperatureMin = "${(this.temperatureUnit.temperatureParser(part.temperatureMin)).toInt()}°",
                 weather = part.weather,
             )
         }
@@ -57,9 +57,9 @@ fun HomeUiState.goToCitySelect(): HomeUiState = copy(effect = HomeUiEffect.OnCit
 
 fun HomeUiState.effectHandled(): HomeUiState = copy(effect = null)
 
-fun TemperatureUnit.temperatureParser(): Double = when (this) {
-    TemperatureUnit.CELSIUS -> 1.0
-    TemperatureUnit.FAHRENHEIT -> 33.8
+fun TemperatureUnit.temperatureParser(temperature: Double): Double = when (this) {
+    TemperatureUnit.CELSIUS -> temperature
+    TemperatureUnit.FAHRENHEIT -> (temperature*1.8)+32
 }
 
 fun WindSpeedUnit.windSpeedParser(): Double = when (this) {

@@ -1,4 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.di
 
-class WeatherRetrofit {
-}
+import javax.inject.Qualifier
+
+@Qualifier
+annotation class WeatherRetrofit

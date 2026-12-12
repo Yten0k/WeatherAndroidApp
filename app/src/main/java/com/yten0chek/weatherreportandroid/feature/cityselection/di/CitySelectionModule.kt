@@ -1,7 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.di
 
-import com.yten0chek.weatherreportandroid.feature.cityselection.data.local.CitySelectLocalDataStore
-import com.yten0chek.weatherreportandroid.feature.cityselection.data.local.LocalDataStoreCitySelect
+import com.yten0chek.weatherreportandroid.core.data.local.CitiesLocalDataStore
+import com.yten0chek.weatherreportandroid.core.data.local.LocalDataStore
 import com.yten0chek.weatherreportandroid.feature.cityselection.data.repository.CitySelectionRepositoryImpl
 import com.yten0chek.weatherreportandroid.feature.cityselection.domain.repository.CitySelectionRepository
 import dagger.Binds
@@ -14,5 +14,5 @@ interface CitySelectionModule {
     fun bindCitySelectionRepository(impl : CitySelectionRepositoryImpl) : CitySelectionRepository
 
     @Binds
-    fun bindCityLocalStore(impl : CitySelectLocalDataStore) : LocalDataStoreCitySelect
+    fun bindCityLocalStore(impl : CitiesLocalDataStore) : LocalDataStore
 }

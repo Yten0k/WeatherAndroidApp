@@ -1,4 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.citieslist.di
 
-class GeocodingRetrofit {
-}
+import javax.inject.Qualifier
+
+@Qualifier
+annotation class GeocodingRetrofit

@@ -1,3 +1,8 @@
 package com.yten0chek.weatherreportandroid.feature.citieslist.data.remote.dto
 
-data class GeocodingResponseDto()
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class GeocodingResponseDto(
+    val results: List<GeocodingPlaceDto>? = null,
+)
