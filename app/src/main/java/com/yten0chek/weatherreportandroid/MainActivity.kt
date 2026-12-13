@@ -9,6 +9,7 @@ import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
 import com.yten0chek.weatherreportandroid.feature.cityselection.di.DaggerCitySelectionComponent
 import com.yten0chek.weatherreportandroid.feature.cityselection.domain.repository.CitySelectionRepository
+import com.yten0chek.weatherreportandroid.feature.cityselection.ui.CitySelectionFragment
 import com.yten0chek.weatherreportandroid.feature.currentweather.ui.HomeFragment
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -46,14 +47,7 @@ class MainActivity : FragmentActivity() {
                 if(city == null){
                     supportFragmentManager.commit {
                         setReorderingAllowed(true)
-                        add<HomeFragment>(
-                            R.id.fragment_container,
-                            args = Bundle().apply {
-                                putString("city", DEFAULT_CITY)
-                                putDouble("latitude", DEFAULT_LATITUDE)
-                                putDouble("longitude", DEFAULT_LONGITUDE)
-                            }
-                        )
+                        add<CitySelectionFragment>(R.id.fragment_container)
                     }
                 }
                 else{
