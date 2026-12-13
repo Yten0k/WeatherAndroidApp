@@ -21,6 +21,8 @@ class CitySelectionViewModel @Inject constructor(
     val weatherRepository: WeatherRepository,
 ) : BaseViewModel<CitySelectionUiState, CitySelectionUiAction>() {
 
+    private var refreshJob: Job? = null
+
     override fun getInitialUiState(): CitySelectionUiState {
         return CitySelectionUiState()
     }
@@ -55,33 +57,35 @@ class CitySelectionViewModel @Inject constructor(
 
 
     private fun refresh() {
-        launch(
-            onError = { error ->
-                mutableState.update { it.endLoadingWithError(error) }
-            }
-        ) {
-            mutableState.update { it.getUnit(settingsRepository.getUnits().temperatureUnit) }
-            mutableState.update { it.startLoading() }
+        if (refreshJob?.isCompleted ?: true) {
+            refreshJob = launch(
+                onError = { error ->
+                    mutableState.update { it.endLoadingWithError(error) }
+                }
+            ) {
+                mutableState.update { it.getUnit(settingsRepository.getUnits().temperatureUnit) }
+                mutableState.update { it.startLoading() }
 
-            val cities = citySelectionRepository.getFavorite()
+                val cities = citySelectionRepository.getFavorite()
 
-            mutableState.update { it.endPlaceLoadingWithData(cities) }
+                mutableState.update { it.endPlaceLoadingWithData(cities) }
 
-            cities.forEach { city ->
-                launchSafe(
-                    onError = { error ->
-                        mutableState.update {
-                            it.endLocalWeatherLoadingWithError(city.id, error)
+                cities.forEach { city ->
+                    launchSafe(
+                        onError = { error ->
+                            mutableState.update {
+                                it.endLocalWeatherLoadingWithError(city.id, error)
+                            }
                         }
-                    }
-                ) {
-                    val weather = weatherRepository.getWeather(
-                        city.latitude,
-                        city.longitude,
-                        true,
-                    )
-                    mutableState.update {
-                        it.endLocalWeatherLoadingWithData(city.id, weather)
+                    ) {
+                        val weather = weatherRepository.getWeather(
+                            city.latitude,
+                            city.longitude,
+                            true,
+                        )
+                        mutableState.update {
+                            it.endLocalWeatherLoadingWithData(city.id, weather)
+                        }
                     }
                 }
             }
@@ -89,41 +93,43 @@ class CitySelectionViewModel @Inject constructor(
     }
 
     private fun localRefresh(id: Long) {
-        launch(
-            onError = { e ->
-                mutableState.update {
-                    it.endLocalWeatherLoadingWithError(id, e)
+        if (refreshJob?.isCompleted ?: true) {
+            refreshJob = launch(
+                onError = { e ->
+                    mutableState.update {
+                        it.endLocalWeatherLoadingWithError(id, e)
+                    }
                 }
-            }
-        ) {
-            val city = mutableState.value.cities
-                .firstOrNull { it.id == id }
-                ?: return@launch
+            ) {
+                val city = mutableState.value.cities
+                    .firstOrNull { it.id == id }
+                    ?: return@launch
 
-            mutableState.update { it.startLocalLoading(id) }
+                mutableState.update { it.startLocalLoading(id) }
 
-            val weather = weatherRepository.getWeather(
-                city.latitude,
-                city.longitude,
-            )
+                val weather = weatherRepository.getWeather(
+                    city.latitude,
+                    city.longitude,
+                )
 
-            mutableState.update {
-                it.endLocalWeatherLoadingWithData(id, weather)
+                mutableState.update {
+                    it.endLocalWeatherLoadingWithData(id, weather)
+                }
             }
         }
     }
 
     private fun deleteCity(id: Long) {
         launch() {
-            mutableState.update { it.deleteCity(id) }
             citySelectionRepository.deleteFavourite(id)
+            mutableState.update { it.deleteCity(id) }
         }
     }
 
     private fun setDefault(id: Long) {
         launch() {
-            mutableState.update { it.setDefault(id) }
             citySelectionRepository.putDefault(id)
+            mutableState.update { it.setDefault(id) }
         }
     }
 }
