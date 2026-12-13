@@ -11,11 +11,12 @@ class WeatherRepositoryImpl @Inject constructor(private val api: WeatherApi) :
     WeatherRepository {
     override suspend fun getWeather(
         latitude: Double,
-        longitude: Double
+        longitude: Double,
+        isMini: Boolean,
     ): Weather {
         val response = api.getWeather(latitude, longitude)
 
-        return response.toDomain()
+        return response.toDomain(isMini)
     }
 
     override suspend fun getHourlyWeather(

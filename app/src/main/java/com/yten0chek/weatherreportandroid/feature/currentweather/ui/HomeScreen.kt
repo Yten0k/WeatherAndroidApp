@@ -154,7 +154,7 @@ fun TopHomeBar(
             TemperatureUnitText(temperatureUnit)
 
             Text(
-                text = stringResource(R.string.city_selection),
+                text = stringResource(R.string.plus),
                 fontSize = 24.sp,
                 lineHeight = 36.sp,
                 modifier = Modifier

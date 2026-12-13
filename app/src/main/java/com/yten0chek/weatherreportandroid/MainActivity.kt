@@ -8,7 +8,6 @@ import androidx.fragment.app.add
 import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
 import com.yten0chek.weatherreportandroid.feature.cityselection.di.DaggerCitySelectionComponent
-import com.yten0chek.weatherreportandroid.feature.cityselection.domain.model.City
 import com.yten0chek.weatherreportandroid.feature.cityselection.domain.repository.CitySelectionRepository
 import com.yten0chek.weatherreportandroid.feature.currentweather.ui.HomeFragment
 import kotlinx.coroutines.launch

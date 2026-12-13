@@ -6,6 +6,7 @@ import com.yten0chek.weatherreportandroid.feature.citieslist.di.GeocodingDepende
 import com.yten0chek.weatherreportandroid.feature.citieslist.di.GeocodingModule
 import com.yten0chek.weatherreportandroid.feature.citieslist.di.GeocodingNetworkModule
 import com.yten0chek.weatherreportandroid.feature.cityselection.di.CitySelectionDependencies
+import com.yten0chek.weatherreportandroid.feature.cityselection.di.CitySelectionModule
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.WeatherExternalDependencies
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.WeatherModule
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.WeatherNetworkModule

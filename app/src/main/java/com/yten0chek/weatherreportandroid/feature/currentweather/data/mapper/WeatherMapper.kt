@@ -9,19 +9,17 @@ import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.Da
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.Weather
 import java.time.LocalDateTime
 
-fun WeatherResponseDto.toDomain(): Weather {
+fun WeatherResponseDto.toDomain(isMini: Boolean): Weather {
     if (this.daily.temperatureMax.isEmpty() || this.daily.temperatureMin.isEmpty())
         throw IllegalStateException("Empty temperatures lists")
 
     return Weather(
-        temperature = this.current.temperature,
-        weather = weatherTextParse(this.current.weatherCode),
-        windSpeed = this.current.windSpeed,
-        precipitation = this.current.precipitation,
-        temperatureMax =
-            this.daily.temperatureMax[0],
-        temperatureMin =
-            this.daily.temperatureMin[0]
+        temperature = current.temperature,
+        weather = if (isMini) weatherEmojiParse(current.weatherCode) else weatherTextParse(current.weatherCode),
+        windSpeed = current.windSpeed,
+        precipitation = current.precipitation,
+        temperatureMax = daily.temperatureMax[0],
+        temperatureMin = daily.temperatureMin[0]
     )
 }
 

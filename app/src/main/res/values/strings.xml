@@ -4,13 +4,11 @@
     <string name="five_day_forecast">ПОГОДА НА 5 ДНЕЙ</string>
     <string name="weather_no_data">Нет данных</string>
     <string name="no_data">—</string>
-    <string name="weather_condition_sunny">Солнечно</string>
-    <string name="weather_condition_cloudy">Пасмурно</string>
     <string name="wind_speed_unavailable">Ветер: —</string>
     <string name="weather_load_error">Ошибка загрузки</string>
     <string name="settings_title">Настройки</string>
     <string name="on_back">Назад</string>
-    <string name="city_selection">+</string>
+    <string name="plus">+</string>
     <string name="temperature">Температура</string>
     <string name="wind_speed">Скорость ветра</string>
     <string name="celsius">Цельсии (°C)</string>
@@ -25,4 +23,7 @@
     <string name="night_time">"23:00\n–\n04:00"</string>
     <string name="nontypical_error">Неидентефицированная ошибка</string>
     <string name="type_text">Введите название города</string>
+    <string name="delete">✖</string>
+    <string name="city_selection_title">Выбор города</string>
+    <string name="retry">Перезагрузить</string>
 </resources>

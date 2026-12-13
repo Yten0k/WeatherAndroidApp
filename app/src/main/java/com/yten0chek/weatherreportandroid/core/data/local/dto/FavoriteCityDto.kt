@@ -9,3 +9,8 @@ data class FavoriteCityDto(
     val latitude: Double,
     val longitude: Double,
 )
+
+data class ReturnFavorite(
+    val idDefault : Long?,
+    val favorites : List<FavoriteCityDto>
+)

@@ -1,12 +1,14 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.data.mapper
 
-import com.yten0chek.weatherreportandroid.feature.cityselection.data.local.CityDto
-import com.yten0chek.weatherreportandroid.feature.cityselection.domain.model.City
+import com.yten0chek.weatherreportandroid.core.data.local.dto.FavoriteCityDto
+import com.yten0chek.weatherreportandroid.feature.cityselection.domain.model.FavoriteCity
 
-fun CityDto.toDomain(): City? {
-    return if (name == null && latitude == null && longitude == null) null else City(
-        name = checkNotNull(name),
-        latitude = checkNotNull(latitude),
-        longitude = checkNotNull(longitude)
+fun FavoriteCityDto.toDomain(isDefault : Boolean): FavoriteCity {
+    return FavoriteCity(
+        id = id,
+        name = name,
+        isDefault = isDefault,
+        latitude = latitude,
+        longitude = longitude
     )
 }

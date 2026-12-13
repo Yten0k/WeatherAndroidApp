@@ -4,7 +4,7 @@ import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.Da
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.Weather
 
 interface WeatherRepository {
-    suspend fun getWeather(latitude: Double, longitude: Double): Weather
+    suspend fun getWeather(latitude: Double, longitude: Double, isMini : Boolean = false): Weather
 
     suspend fun getHourlyWeather(latitude: Double, longitude: Double): DayWeather
 }
