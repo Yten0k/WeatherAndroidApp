@@ -40,6 +40,8 @@ class CitiesListViewModel @Inject constructor(
             CitiesListUiAction.UiBackAction -> mutableState.update { it.goToBack() }
 
             CitiesListUiAction.EffectHandled -> mutableState.update { it.effectHandled() }
+
+            CitiesListUiAction.SnackBarHandled -> mutableState.update { it.snackBarErrorHandle() }
         }
     }
 
@@ -61,10 +63,11 @@ class CitiesListViewModel @Inject constructor(
     }
 
     private fun addFavorite(city: FavoriteCity) {
+
         if (saveJob?.isCompleted ?: true) {
             saveJob = launch(
                 onError = { e ->
-                    mutableState.update { it.endLoadingWithProblems(e) }
+                    mutableState.update { it.saveError(e) }
                 },
             ) {
                 repository.addFavorite(city)

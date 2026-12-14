@@ -37,6 +37,7 @@ fun CitiesListScreen(
 
     LaunchedEffect(state.error) {
         state.error?.let { snackbarHostState.showSnackbar(it) }
+        onAction(CitiesListUiAction.SnackBarHandled)
     }
 
     Scaffold(

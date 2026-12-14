@@ -10,7 +10,7 @@ import kotlin.coroutines.EmptyCoroutineContext
 
 fun ViewModel.launch(
     context: CoroutineContext = EmptyCoroutineContext,
-    onError: suspend (Throwable) -> Unit = {},
+    onError: suspend (Throwable) -> Unit,
     block: suspend CoroutineScope.() -> Unit
 ): Job {
     val handler = CoroutineExceptionHandler { _, throwable ->

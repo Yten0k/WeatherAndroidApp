@@ -18,4 +18,6 @@ sealed interface CitySelectionUiAction : BaseUiAction {
     data object UiSettings : CitySelectionUiAction
 
     data object EffectHandled : CitySelectionUiAction
+
+    data object SnackBarHandled : CitySelectionUiAction
 }

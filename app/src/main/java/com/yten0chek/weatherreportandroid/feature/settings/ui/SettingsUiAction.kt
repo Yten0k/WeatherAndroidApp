@@ -11,4 +11,5 @@ sealed interface SettingsUiAction : BaseUiAction {
 
     data object UiBackAction : SettingsUiAction
     data object EffectHandled : SettingsUiAction
+    data object SnackBarHandled : SettingsUiAction
 }

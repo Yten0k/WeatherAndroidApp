@@ -31,6 +31,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -41,32 +45,18 @@ import androidx.compose.ui.unit.sp
 import com.yten0chek.weatherreportandroid.R
 
 
-@Preview
-@Composable
-fun ScreenPreview() {
-    val state = CitySelectionUiState(
-        cities = listOf(
-            CityCardState(
-                id = 0,
-                name = "Таганрок",
-                isDefault = true,
-                latitude = 0.0,
-                longitude = 1.0,
-                temperature = "-10*",
-                weather = "\uD83C\uDF24\uFE0F",
-                isLoading = false,
-                error = null
-            )
-        )
-    )
-    CitySelectionScreen(state) { }
-}
-
 @Composable
 fun CitySelectionScreen(
     state: CitySelectionUiState,
     onAction: (CitySelectionUiAction) -> Unit,
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(state.snackbarError) {
+        state.snackbarError?.let { snackbarHostState.showSnackbar(it) }
+        onAction(CitySelectionUiAction.SnackBarHandled)
+    }
+
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
@@ -74,6 +64,7 @@ fun CitySelectionScreen(
         topBar = {
             TopSelectBar(onAction = onAction)
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
         CitySelectionGrid(
             cities = state.cities,
@@ -115,7 +106,6 @@ private fun TopSelectBar(
                 color = MaterialTheme.colorScheme.onBackground
             )
         }
-
     }
 }
 
@@ -245,12 +235,12 @@ private fun CityWeatherContent(
                 Text(
                     text = error,
                     color = MaterialTheme.colorScheme.error,
-                    fontSize = 20.sp
+                    fontSize = 12.sp
 
                 )
                 Text(
                     text = stringResource(R.string.retry),
-                    fontSize = 18.sp,
+                    fontSize = 12.sp,
                     modifier = Modifier
                         .padding(top = 8.dp)
                         .clickable(onClick = {onAction(CitySelectionUiAction.UiRefresh(id)) })

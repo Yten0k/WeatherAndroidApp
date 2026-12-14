@@ -1,5 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.citieslist.ui
 
+import android.util.Log.e
+import com.yten0chek.weatherreportandroid.core.presentation.toUserMessage
 import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.City
 import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.FavoriteCity
 
@@ -10,7 +12,7 @@ fun CitiesListUiState.startLoading(): CitiesListUiState =
     copy(isLoading = true, error = null, citiesList = null)
 
 fun CitiesListUiState.endLoadingWithProblems(e: Throwable): CitiesListUiState =
-    copy(isLoading = false, error = e.toString(), citiesList = null, input = "")
+    copy(isLoading = false, error = e.toUserMessage(), citiesList = null, input = "")
 
 fun CitiesListUiState.endLoadingWithData(list: List<City>): CitiesListUiState =
     copy(
@@ -26,6 +28,10 @@ fun CitiesListUiState.endLoadingWithData(list: List<City>): CitiesListUiState =
             )
         }
     )
+
+fun CitiesListUiState.saveError(e : Throwable) : CitiesListUiState = copy(error = e.toUserMessage())
+
+fun CitiesListUiState.snackBarErrorHandle() : CitiesListUiState = copy(error = null)
 
 fun CitiesListUiState.goToBack(): CitiesListUiState = copy(effect = CitiesListUiEffect.OnBack)
 

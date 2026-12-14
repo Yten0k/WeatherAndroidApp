@@ -1,8 +1,9 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.ui
 
+import android.util.Log.e
+import com.yten0chek.weatherreportandroid.core.presentation.toUserMessage
 import com.yten0chek.weatherreportandroid.feature.cityselection.domain.model.FavoriteCity
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.Weather
-import com.yten0chek.weatherreportandroid.feature.settings.domain.model.SettingsUnits
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import kotlin.collections.map
 
@@ -10,14 +11,9 @@ fun CitySelectionUiState.getUnit(temperatureUnit: TemperatureUnit) : CitySelecti
     temperatureUnit = temperatureUnit
 )
 
-fun CitySelectionUiState.startLoading(): CitySelectionUiState = copy(
+fun CitySelectionUiState.startAllLoading(): CitySelectionUiState = copy(
     cities = cities.map { city ->
-        CityCardState(
-            id = city.id,
-            name = city.name,
-            isDefault = city.isDefault,
-            latitude = city.latitude,
-            longitude = city.longitude,
+        city.copy(
             temperature = "",
             weather = "",
             isLoading = true,
@@ -26,17 +22,12 @@ fun CitySelectionUiState.startLoading(): CitySelectionUiState = copy(
     }
 )
 
-fun CitySelectionUiState.startLocalLoading(id: Long): CitySelectionUiState = copy(
+fun CitySelectionUiState.startOneLoading(id: Long): CitySelectionUiState = copy(
     cities = cities.map { city ->
         if (city.id != id) {
             city
         } else {
-            CityCardState(
-                id = city.id,
-                name = city.name,
-                isDefault = city.isDefault,
-                latitude = city.latitude,
-                longitude = city.longitude,
+            city.copy(
                 temperature = "",
                 weather = "",
                 isLoading = true,
@@ -65,7 +56,7 @@ fun CitySelectionUiState.endPlaceLoadingWithData(
     }
 )
 
-fun CitySelectionUiState.endLocalWeatherLoadingWithData(
+fun CitySelectionUiState.endOneWeatherLoadingWithData(
     id: Long,
     weather: Weather,
 ): CitySelectionUiState = copy (
@@ -88,7 +79,7 @@ fun CitySelectionUiState.endLocalWeatherLoadingWithData(
     }
 )
 
-fun CitySelectionUiState.endLocalWeatherLoadingWithError(
+fun CitySelectionUiState.endOneWeatherLoadingWithError(
     id: Long,
     error: Throwable,
 ): CitySelectionUiState = copy(
@@ -99,23 +90,24 @@ fun CitySelectionUiState.endLocalWeatherLoadingWithError(
 
             city.copy(
                 isLoading = false,
-                error = error.toString(),
+                error = error.toUserMessage(short = true),
             )
         }
     }
 )
 
 
-fun CitySelectionUiState.endLoadingWithError(
+fun CitySelectionUiState.endAllLoadingWithError(
     error: Throwable,
 ): CitySelectionUiState = copy(
     cities = cities.map { city ->
         if (city.isLoading) {
-            city.copy(isLoading = false, error = error.toString())
+            city.copy(isLoading = false)
         } else {
             city
         }
-    }
+    },
+    snackbarError = error.toUserMessage()
 )
 
 fun CitySelectionUiState.setDefault(id: Long): CitySelectionUiState {
@@ -127,9 +119,17 @@ fun CitySelectionUiState.setDefault(id: Long): CitySelectionUiState {
     )
 }
 
+fun CitySelectionUiState.errorDuringSetDefault(e: Throwable) : CitySelectionUiState =
+    copy(snackbarError = e.toUserMessage())
+
 fun CitySelectionUiState.deleteCity(id: Long): CitySelectionUiState =
     copy(cities = cities.filterNot { it.id == id })
 
+fun CitySelectionUiState.errorDuringDeleteCity(e : Throwable) : CitySelectionUiState =
+    copy(snackbarError = e.toUserMessage())
+
+fun CitySelectionUiState.snackBarErrorHandle() : CitySelectionUiState =
+    copy(snackbarError = null)
 
 fun CitySelectionUiState.goToCity(id: Long) =
     copy(effect = CitySelectionUiEffect.OnSelectCity(id))

@@ -12,7 +12,7 @@ import kotlin.coroutines.EmptyCoroutineContext
 
 fun CoroutineScope.launchSafe(
     context: CoroutineContext = EmptyCoroutineContext,
-    onError: suspend (Throwable) -> Unit = {},
+    onError: suspend (Throwable) -> Unit,
     block: suspend CoroutineScope.() -> Unit
 ): Job {
     return launch(context) {

@@ -1,5 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
+import com.yten0chek.weatherreportandroid.core.presentation.toUserMessage
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayPartWeather
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
@@ -17,10 +18,11 @@ fun HomeUiState.startLoading(): HomeUiState =
 fun HomeUiState.endLoadingWithError(error: Throwable): HomeUiState =
     copy(
         isLoading = false,
-        error = error.toString(),
+        error = error.toUserMessage(),
         temperature = "—",
         windSpeed = "Ветер: —",
         weatherSummary = "Нет данных",
+        precipitation = "Нет данных",
         dayPartsWeather = null
     )
 

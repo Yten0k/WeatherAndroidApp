@@ -2,6 +2,7 @@ package com.yten0chek.weatherreportandroid.core.data.local
 
 import android.content.Context
 import androidx.datastore.dataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
@@ -12,6 +13,7 @@ import com.yten0chek.weatherreportandroid.core.data.local.dto.ReturnFavorite
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import kotlin.collections.orEmpty
@@ -21,26 +23,31 @@ class CitiesLocalDataStore @Inject constructor(
 ) : LocalDataStore {
 
     override suspend fun getDefault(): FavoriteCityDto? {
-        val preferences = context.dataStore.data.first()
+        var cities = emptyList<FavoriteCityDto>()
+
+        val preferences = context.dataStore.edit { preferences ->
+            cities = checkValid(preferences)
+        }
         val id = preferences[defaultCityId] ?: return null
-
-        val cities = preferences[favoriteCitiesKey]
-            ?.let { Json.decodeFromString<List<FavoriteCityDto>>(it) }
-            .orEmpty()
-
         return cities.find { it.id == id }
     }
 
     override suspend fun putDefault(id: Long) {
 
+        var cityExists = false
+
         context.dataStore.edit { preferences ->
-            val cities = preferences[favoriteCitiesKey]
-                ?.let { Json.decodeFromString<List<FavoriteCityDto>>(it) }
-                .orEmpty()
-            if (cities.find { it.id == id } != null)
+            val cities = checkValid(preferences)
+            cityExists = cities.any { it.id == id }
+
+            if (cityExists) {
                 preferences[defaultCityId] = id
+            }
         }
 
+        if (!cityExists) {
+            throw IllegalStateException("City with id=$id not found")
+        }
     }
 
     override suspend fun addFavorite(
@@ -52,9 +59,7 @@ class CitiesLocalDataStore @Inject constructor(
         val city = FavoriteCityDto(id, name, latitude, longitude)
 
         context.dataStore.edit { preferences ->
-            val cities = preferences[favoriteCitiesKey]
-                ?.let { Json.decodeFromString<List<FavoriteCityDto>>(it) }
-                .orEmpty()
+            val cities = checkValid(preferences)
 
             if (cities.none { it.id == id }) {
                 preferences[favoriteCitiesKey] = Json.encodeToString(cities + city)
@@ -63,26 +68,38 @@ class CitiesLocalDataStore @Inject constructor(
     }
 
     override suspend fun getFavorite(): ReturnFavorite {
-        val preferences = context.dataStore.data.first()
+        var cities = emptyList<FavoriteCityDto>()
+
+        val preferences = context.dataStore.edit { preferences ->
+            cities = checkValid(preferences)
+        }
 
         return ReturnFavorite(
             idDefault = preferences[defaultCityId],
-            favorites = preferences[favoriteCitiesKey]
-                ?.let { Json.decodeFromString<List<FavoriteCityDto>>(it) }
-                .orEmpty()
+            favorites = cities,
         )
     }
 
     override suspend fun deleteFavourite(id: Long) {
         context.dataStore.edit { preferences ->
-            val cities = preferences[favoriteCitiesKey]
-                ?.let { Json.decodeFromString<List<FavoriteCityDto>>(it) }
-                .orEmpty()
+            val cities = checkValid(preferences)
 
             preferences[favoriteCitiesKey] = Json.encodeToString(cities.filterNot { it.id == id })
 
             if (preferences[defaultCityId] == id)
                 preferences.remove(defaultCityId)
+        }
+    }
+
+    private fun checkValid(preferences : MutablePreferences) : List<FavoriteCityDto>{
+        val json = preferences[favoriteCitiesKey] ?: return emptyList()
+
+        return try {
+            Json.decodeFromString<List<FavoriteCityDto>>(json)
+        } catch (e: SerializationException) {
+            preferences.remove(favoriteCitiesKey)
+            preferences.remove(defaultCityId)
+            emptyList()
         }
     }
 

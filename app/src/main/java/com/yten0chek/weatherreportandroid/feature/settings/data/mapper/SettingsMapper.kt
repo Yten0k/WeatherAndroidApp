@@ -36,7 +36,7 @@ fun temperatureToDomain(temperature: String?): TemperatureUnit {
         when (it) {
             CELSIUS_FILE_NAME -> TemperatureUnit.CELSIUS
             FAHRENHEIT_FILE_NAME -> TemperatureUnit.FAHRENHEIT
-            else -> throw Exception(EXCEPTION_TEXT)
+            else -> TemperatureUnit.CELSIUS
         }
     }?: TemperatureUnit.CELSIUS
 }
@@ -46,7 +46,7 @@ fun windSpeedToDomain(windSpeed: String?): WindSpeedUnit {
         when (it) {
             KMH -> WindSpeedUnit.KILOMETERS_PER_HOUR
             MS -> WindSpeedUnit.METERS_PER_SECOND
-            else -> throw Exception(EXCEPTION_TEXT)
+            else -> WindSpeedUnit.KILOMETERS_PER_HOUR
         }
     } ?: WindSpeedUnit.KILOMETERS_PER_HOUR
 }
