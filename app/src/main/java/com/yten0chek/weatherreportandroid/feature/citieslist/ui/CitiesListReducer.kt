@@ -3,7 +3,8 @@ package com.yten0chek.weatherreportandroid.feature.citieslist.ui
 import android.util.Log.e
 import com.yten0chek.weatherreportandroid.core.presentation.toUserMessage
 import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.City
-import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.FavoriteCity
+import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.FavoriteCityList
+import com.yten0chek.weatherreportandroid.feature.cityselection.domain.model.FavoriteCity
 
 fun CitiesListUiState.input(input: String): CitiesListUiState =
     copy(input = input, isLoading = false, error = null, citiesList = null)
@@ -18,7 +19,7 @@ fun CitiesListUiState.endLoadingWithData(list: List<City>): CitiesListUiState =
     copy(
         isLoading = false,
         citiesList = list.map { city ->
-            FavoriteCity(
+            FavoriteCityList(
                 id = city.id,
                 name = city.name,
                 displayName = city.region?.let { "${city.name} ${city.country ?: ""}\n(${city.region})" }

@@ -1,8 +1,7 @@
-package com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.data.mapper
+package com.yten0chek.weatherreportandroid.feature.currentweather.data.mapper
 
-import com.yten0chek.weatherreportandroid.core.data.remote.dto.HourlyDto
-import com.yten0chek.weatherreportandroid.core.data.remote.dto.HourlyWeatherResponseDto
-import com.yten0chek.weatherreportandroid.feature.currentweather.data.mapper.weatherEmojiParse
+import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.dto.HourlyDto
+import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.dto.HourlyWeatherResponseDto
 import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.domain.model.DayForecast
 import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.domain.model.DaysForecast
 

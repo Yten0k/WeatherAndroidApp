@@ -1,7 +1,7 @@
 package com.yten0chek.weatherreportandroid.app.di
 
 import android.content.Context
-import com.yten0chek.weatherreportandroid.core.di.LocalDataModule
+import com.yten0chek.weatherreportandroid.feature.cityselection.di.LocalDataModule
 import com.yten0chek.weatherreportandroid.core.di.NetworkModule
 import com.yten0chek.weatherreportandroid.feature.citieslist.di.GeocodingDependencies
 import com.yten0chek.weatherreportandroid.feature.citieslist.di.GeocodingModule
@@ -29,6 +29,7 @@ import javax.inject.Singleton
         GeocodingNetworkModule::class,
         NetworkModule::class,
         LocalDataModule::class,
+        CitySelectionModule::class,
         WeatherDaysForecastModule::class,
         SettingsDataModule::class,
     ]

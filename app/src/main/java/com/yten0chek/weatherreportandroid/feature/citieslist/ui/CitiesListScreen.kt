@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.yten0chek.weatherreportandroid.R
-import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.FavoriteCity
+import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.FavoriteCityList
 
 
 @Composable
@@ -96,7 +96,7 @@ private fun CitiesListTopBar(
 
 @Composable
 private fun CitiesListContent(
-    cityNames: List<FavoriteCity>,
+    cityNames: List<FavoriteCityList>,
     modifier: Modifier = Modifier,
     onAction: (CitiesListUiAction) -> Unit,
 ) {

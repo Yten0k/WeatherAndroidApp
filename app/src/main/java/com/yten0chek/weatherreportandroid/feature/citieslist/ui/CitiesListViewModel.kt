@@ -2,7 +2,7 @@ package com.yten0chek.weatherreportandroid.feature.citieslist.ui
 
 import com.yten0chek.weatherreportandroid.core.presentation.base.BaseViewModel
 import com.yten0chek.weatherreportandroid.core.presentation.launch
-import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.FavoriteCity
+import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.FavoriteCityList
 import com.yten0chek.weatherreportandroid.feature.citieslist.domain.repository.GeocodingRepository
 import jakarta.inject.Inject
 import kotlinx.coroutines.Job
@@ -60,7 +60,7 @@ class CitiesListViewModel @Inject constructor(
         }
     }
 
-    private fun addFavorite(city: FavoriteCity) {
+    private fun addFavorite(city: FavoriteCityList) {
 
         if (saveJob?.isCompleted ?: true) {
             saveJob = launch(

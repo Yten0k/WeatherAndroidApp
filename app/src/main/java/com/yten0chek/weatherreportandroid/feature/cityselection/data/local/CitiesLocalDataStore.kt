@@ -1,4 +1,4 @@
-package com.yten0chek.weatherreportandroid.core.data.local
+package com.yten0chek.weatherreportandroid.feature.cityselection.data.local
 
 import android.content.Context
 import androidx.datastore.preferences.core.MutablePreferences

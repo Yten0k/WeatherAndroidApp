@@ -1,10 +1,12 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.data.repository
 
 import com.yten0chek.weatherreportandroid.feature.currentweather.data.mapper.toDomain
-import com.yten0chek.weatherreportandroid.core.data.remote.WeatherApi
+import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.WeatherApi
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayWeather
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.Weather
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.repository.WeatherRepository
+import com.yten0chek.weatherreportandroid.feature.currentweather.data.mapper.toForecastDomain
+import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.domain.model.DaysForecast
 import javax.inject.Inject
 
 class WeatherRepositoryImpl @Inject constructor(private val api: WeatherApi) :
@@ -26,5 +28,12 @@ class WeatherRepositoryImpl @Inject constructor(private val api: WeatherApi) :
         val response = api.getHourlyWeather(latitude, longitude)
 
         return response.toDomain()
+    }
+
+    override suspend fun getForecast(
+        latitude: Double,
+        longitude: Double
+    ): DaysForecast {
+        return api.getHourlyWeather(latitude, longitude).toForecastDomain()
     }
 }

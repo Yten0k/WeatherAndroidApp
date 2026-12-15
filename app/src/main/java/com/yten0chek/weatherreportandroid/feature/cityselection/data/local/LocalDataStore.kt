@@ -1,4 +1,4 @@
-package com.yten0chek.weatherreportandroid.core.data.local
+package com.yten0chek.weatherreportandroid.feature.cityselection.data.local
 
 import com.yten0chek.weatherreportandroid.feature.cityselection.data.dto.FavoriteCityDto
 import com.yten0chek.weatherreportandroid.feature.cityselection.data.dto.ReturnFavorite

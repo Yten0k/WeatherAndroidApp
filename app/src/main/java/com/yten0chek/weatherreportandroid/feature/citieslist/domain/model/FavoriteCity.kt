@@ -1,6 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.citieslist.domain.model
 
-data class FavoriteCity(
+data class FavoriteCityList(
     val id : Long,
     val name : String,
     val displayName : String,
