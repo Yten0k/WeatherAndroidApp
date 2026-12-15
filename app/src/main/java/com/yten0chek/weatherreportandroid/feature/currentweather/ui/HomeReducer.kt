@@ -1,5 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
+import com.yten0chek.weatherreportandroid.core.presentation.parsers.temperatureParser
+import com.yten0chek.weatherreportandroid.core.presentation.parsers.windSpeedParser
 import com.yten0chek.weatherreportandroid.core.presentation.toUserMessage
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayPartWeather
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
@@ -57,15 +59,6 @@ fun HomeUiState.goToSettings(): HomeUiState = copy(effect = HomeUiEffect.OnSetti
 
 fun HomeUiState.goToCitySelect(): HomeUiState = copy(effect = HomeUiEffect.OnCitySelect)
 
+fun HomeUiState.goToForecast() : HomeUiState = copy(effect = HomeUiEffect.OnForecast)
+
 fun HomeUiState.effectHandled(): HomeUiState = copy(effect = null)
-
-private fun TemperatureUnit.temperatureParser(temperature: Double): Double = when (this) {
-    TemperatureUnit.CELSIUS -> temperature
-    TemperatureUnit.FAHRENHEIT -> (temperature*1.8)+32
-}
-
-private fun WindSpeedUnit.windSpeedParser(): Double = when (this) {
-    WindSpeedUnit.KILOMETERS_PER_HOUR -> 1.0
-    WindSpeedUnit.METERS_PER_SECOND -> 0.278
-}
-

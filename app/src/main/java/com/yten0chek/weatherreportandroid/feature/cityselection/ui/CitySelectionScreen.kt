@@ -1,5 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +36,7 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -152,11 +155,16 @@ private fun CityCard(
     id: Long,
     onAction: (CitySelectionUiAction) -> Unit
 ) {
-    val background = if (isDefault) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        MaterialTheme.colorScheme.surfaceVariant
-    }
+
+    val background by animateColorAsState(
+        targetValue = if (isDefault) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant
+        },
+        animationSpec = tween(durationMillis = 400),
+    )
+
 
     Card(
         modifier = Modifier
@@ -165,8 +173,7 @@ private fun CityCard(
             .combinedClickable(
                 onClick = { onAction(CitySelectionUiAction.UiCitySelect(id)) },
                 onLongClick = { onAction(CitySelectionUiAction.UiSetDefault(id)) }
-            )
-            .semantics { selected = isDefault },
+            ),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = background),
     ) {

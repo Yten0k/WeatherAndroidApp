@@ -12,7 +12,7 @@ fun Throwable.toUserMessage(short: Boolean = false): String = when (this) {
     is SocketTimeoutException ->
         if(short) "Истекло время ожидания" else "Сервер не ответил вовремя. Попробуйте ещё раз"
     is HttpException ->
-        if(short) "шибка ответа сервера" else "Ошибка ответа сервера. Попробуйте позже"
+        if(short) "Ошибка ответа сервера" else "Ошибка ответа сервера. Попробуйте позже"
 
     else -> "Не удалось выполнить операцию. Попробуйте ещё раз"
 }

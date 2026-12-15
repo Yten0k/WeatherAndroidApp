@@ -1,4 +1,4 @@
-package com.yten0chek.weatherreportandroid.core.presentation
+package com.yten0chek.weatherreportandroid.core.presentation.base
 
 import android.os.Bundle
 import android.view.LayoutInflater

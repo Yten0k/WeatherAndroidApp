@@ -1,7 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.settings.ui
 
-import android.util.Log.e
-import com.yten0chek.weatherreportandroid.core.presentation.BaseViewModel
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseViewModel
 import com.yten0chek.weatherreportandroid.core.presentation.launch
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit

@@ -1,4 +1,4 @@
-package com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.dto
+package com.yten0chek.weatherreportandroid.core.data.remote.dto
 
 import kotlinx.serialization.Serializable
 

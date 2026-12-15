@@ -1,8 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.ui
 
-import android.health.connect.datatypes.units.Temperature
-import com.yten0chek.weatherreportandroid.core.presentation.BaseUiState
-import com.yten0chek.weatherreportandroid.feature.cityselection.domain.model.FavoriteCity
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseUiState
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 
 data class CitySelectionUiState(

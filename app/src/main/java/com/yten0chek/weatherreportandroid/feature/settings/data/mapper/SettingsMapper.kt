@@ -12,8 +12,6 @@ private const val FAHRENHEIT_FILE_NAME = "fahrenheit"
 private const val KMH = "kilometers_per_hour"
 private const val MS = "meter_per_second"
 
-private const val EXCEPTION_TEXT = "wrong type"
-
 fun TemperatureUnit.fromTConstToString(): String = when (this) {
     TemperatureUnit.CELSIUS -> CELSIUS_FILE_NAME
     TemperatureUnit.FAHRENHEIT -> FAHRENHEIT_FILE_NAME

@@ -1,6 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.citieslist.ui
 
-import com.yten0chek.weatherreportandroid.core.presentation.BaseUiState
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseUiState
 import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.FavoriteCity
 
 data class CitiesListUiState(

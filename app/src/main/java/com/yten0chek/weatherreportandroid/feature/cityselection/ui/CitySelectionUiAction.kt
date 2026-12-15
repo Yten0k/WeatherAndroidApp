@@ -1,6 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.ui
 
-import com.yten0chek.weatherreportandroid.core.presentation.BaseUiAction
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseUiAction
 
 sealed interface CitySelectionUiAction : BaseUiAction {
     data class UiCitySelect(val id : Long) : CitySelectionUiAction

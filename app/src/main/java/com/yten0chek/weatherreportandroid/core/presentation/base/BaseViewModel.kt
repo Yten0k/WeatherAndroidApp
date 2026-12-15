@@ -1,9 +1,7 @@
-package com.yten0chek.weatherreportandroid.core.presentation
+package com.yten0chek.weatherreportandroid.core.presentation.base
 
 import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 abstract class BaseViewModel<UiState : BaseUiState, OnAction : BaseUiAction> :

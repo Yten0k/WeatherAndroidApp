@@ -1,7 +1,7 @@
-package com.yten0chek.weatherreportandroid.feature.currentweather.data.remote
+package com.yten0chek.weatherreportandroid.core.data.remote
 
-import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.dto.HourlyWeatherResponseDto
-import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.dto.WeatherResponseDto
+import com.yten0chek.weatherreportandroid.core.data.remote.dto.HourlyWeatherResponseDto
+import com.yten0chek.weatherreportandroid.core.data.remote.dto.WeatherResponseDto
 import retrofit2.http.GET
 import retrofit2.http.Query
 

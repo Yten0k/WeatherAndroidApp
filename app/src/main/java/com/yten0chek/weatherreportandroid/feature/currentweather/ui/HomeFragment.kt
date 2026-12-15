@@ -1,20 +1,19 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
 import android.content.Context
+import android.os.Bundle
 import com.yten0chek.weatherreportandroid.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.viewModelFactory
 import com.yten0chek.weatherreportandroid.App
-import com.yten0chek.weatherreportandroid.core.presentation.BaseFragment
-import com.yten0chek.weatherreportandroid.feature.citieslist.ui.CitiesListFragment
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseFragment
 import com.yten0chek.weatherreportandroid.feature.cityselection.ui.CitySelectionFragment
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.DaggerWeatherComponent
 import com.yten0chek.weatherreportandroid.feature.settings.ui.SettingsFragment
+import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.ui.WeatherDaysForecastFragment
 import javax.inject.Inject
 
 class HomeFragment : BaseFragment() {
@@ -82,6 +81,10 @@ class HomeFragment : BaseFragment() {
                     openCitySelection()
                     viewModel.onAction(HomeUiAction.EffectHandled)
                 }
+                HomeUiEffect.OnForecast -> {
+                    openForecast()
+                    viewModel.onAction(HomeUiAction.EffectHandled)
+                }
 
                 null -> Unit
             }
@@ -105,6 +108,23 @@ class HomeFragment : BaseFragment() {
         parentFragmentManager.beginTransaction()
             .setReorderingAllowed(true)
             .replace(R.id.fragment_container, SettingsFragment())
+            .addToBackStack(null)
+            .commit()
+    }
+
+    private fun openForecast(){
+
+        val forecastFragment = WeatherDaysForecastFragment().apply {
+            arguments = Bundle().apply {
+                putString("city", city)
+                putDouble("latitude", latitude)
+                putDouble("longitude", longitude)
+            }
+        }
+
+        parentFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .replace(R.id.fragment_container, forecastFragment)
             .addToBackStack(null)
             .commit()
     }

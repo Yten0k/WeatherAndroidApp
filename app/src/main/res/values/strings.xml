@@ -26,4 +26,5 @@
     <string name="delete">✖</string>
     <string name="city_selection_title">Выбор города</string>
     <string name="retry">Перезагрузить</string>
+    <string name="on_back_symbol">◀</string>
 </resources>

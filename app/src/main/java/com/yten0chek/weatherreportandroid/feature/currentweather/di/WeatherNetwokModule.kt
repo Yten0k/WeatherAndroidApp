@@ -1,6 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.di
 
-import com.yten0chek.weatherreportandroid.feature.currentweather.data.remote.WeatherApi
+import com.yten0chek.weatherreportandroid.core.data.remote.WeatherApi
 import dagger.Module
 import dagger.Provides
 import kotlinx.serialization.json.Json

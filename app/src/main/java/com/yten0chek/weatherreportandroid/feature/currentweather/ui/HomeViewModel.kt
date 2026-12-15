@@ -1,9 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
-import androidx.lifecycle.viewModelScope
-import com.yten0chek.weatherreportandroid.core.presentation.BaseViewModel
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseViewModel
 import com.yten0chek.weatherreportandroid.core.presentation.launch
-import com.yten0chek.weatherreportandroid.core.presentation.launchSafe
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.repository.WeatherRepository
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
@@ -41,8 +39,9 @@ class HomeViewModel(
         when (action) {
             HomeUiAction.UiRefreshAction -> refresh()
             HomeUiAction.UiOpenCitySelectionAction -> mutableState.update { it.goToCitySelect() }
-            HomeUiAction.UiBackAction -> mutableState.update { it.goToSettings() }
+            HomeUiAction.UiSettingsAction -> mutableState.update { it.goToSettings() }
             HomeUiAction.EffectHandled -> mutableState.update { it.effectHandled() }
+            HomeUiAction.UiForecastAction -> mutableState.update { it.goToForecast() }
         }
     }
 

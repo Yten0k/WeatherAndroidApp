@@ -12,6 +12,9 @@ import com.yten0chek.weatherreportandroid.feature.currentweather.di.WeatherModul
 import com.yten0chek.weatherreportandroid.feature.currentweather.di.WeatherNetworkModule
 import com.yten0chek.weatherreportandroid.feature.settings.di.SettingsDataModule
 import com.yten0chek.weatherreportandroid.feature.settings.di.SettingsExternalDependencies
+import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.di.WeatherDaysForecastDependencies
+import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.di.WeatherDaysForecastModule
+import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.ui.WeatherDaysForecastViewModel
 import dagger.BindsInstance
 import dagger.Component
 
@@ -22,11 +25,12 @@ import dagger.Component
         GeocodingModule::class,
         GeocodingNetworkModule::class,
         NetworkModule::class,
+        WeatherDaysForecastModule::class,
         SettingsDataModule::class,
     ]
 )
 interface AppComponent : SettingsExternalDependencies, WeatherExternalDependencies,
-    CitySelectionDependencies, GeocodingDependencies {
+    CitySelectionDependencies, GeocodingDependencies, WeatherDaysForecastDependencies {
     @Component.Factory
     interface Factory {
         fun create(

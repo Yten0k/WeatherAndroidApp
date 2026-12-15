@@ -1,7 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.citieslist.ui
 
-import com.yten0chek.weatherreportandroid.core.presentation.BaseUiAction
-import com.yten0chek.weatherreportandroid.feature.settings.ui.SettingsUiAction
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseUiAction
 
 sealed interface CitiesListUiAction : BaseUiAction {
     data object UiBackAction : CitiesListUiAction

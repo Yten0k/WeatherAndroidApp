@@ -9,7 +9,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yten0chek.weatherreportandroid.App
 import com.yten0chek.weatherreportandroid.R
-import com.yten0chek.weatherreportandroid.core.presentation.BaseFragment
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseFragment
 import com.yten0chek.weatherreportandroid.core.presentation.ViewModelFactory
 import com.yten0chek.weatherreportandroid.feature.citieslist.ui.CitiesListFragment
 import com.yten0chek.weatherreportandroid.feature.cityselection.di.DaggerCitySelectionComponent

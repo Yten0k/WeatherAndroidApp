@@ -1,9 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.citieslist.ui
 
-import android.util.Log.e
-import com.yten0chek.weatherreportandroid.core.presentation.BaseViewModel
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseViewModel
 import com.yten0chek.weatherreportandroid.core.presentation.launch
-import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.City
 import com.yten0chek.weatherreportandroid.feature.citieslist.domain.model.FavoriteCity
 import com.yten0chek.weatherreportandroid.feature.citieslist.domain.repository.GeocodingRepository
 import jakarta.inject.Inject

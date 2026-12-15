@@ -7,7 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.yten0chek.weatherreportandroid.App
-import com.yten0chek.weatherreportandroid.core.presentation.BaseFragment
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseFragment
 import com.yten0chek.weatherreportandroid.core.presentation.ViewModelFactory
 import com.yten0chek.weatherreportandroid.feature.settings.di.DaggerSettingsComponent
 import javax.inject.Inject
