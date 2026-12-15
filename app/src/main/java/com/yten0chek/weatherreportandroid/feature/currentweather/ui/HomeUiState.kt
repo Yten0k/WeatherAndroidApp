@@ -1,9 +1,7 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
-import com.yten0chek.weatherreportandroid.core.presentation.BaseUiState
+import com.yten0chek.weatherreportandroid.core.presentation.base.BaseUiState
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayPart
-import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayPartWeather
-import com.yten0chek.weatherreportandroid.feature.settings.di.SettingsModule
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
 

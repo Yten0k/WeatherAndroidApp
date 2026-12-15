@@ -3,7 +3,6 @@ package com.yten0chek.weatherreportandroid.feature.settings.di
 import com.yten0chek.weatherreportandroid.feature.settings.ui.SettingsFragment
 import dagger.Component
 
-@SettingsScope
 @Component(
     modules = [SettingsModule::class],
     dependencies = [SettingsExternalDependencies::class]

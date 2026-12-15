@@ -12,8 +12,6 @@ private const val FAHRENHEIT_FILE_NAME = "fahrenheit"
 private const val KMH = "kilometers_per_hour"
 private const val MS = "meter_per_second"
 
-private const val EXCEPTION_TEXT = "wrong type"
-
 fun TemperatureUnit.fromTConstToString(): String = when (this) {
     TemperatureUnit.CELSIUS -> CELSIUS_FILE_NAME
     TemperatureUnit.FAHRENHEIT -> FAHRENHEIT_FILE_NAME
@@ -36,9 +34,9 @@ fun temperatureToDomain(temperature: String?): TemperatureUnit {
         when (it) {
             CELSIUS_FILE_NAME -> TemperatureUnit.CELSIUS
             FAHRENHEIT_FILE_NAME -> TemperatureUnit.FAHRENHEIT
-            else -> throw Exception(EXCEPTION_TEXT)
+            else -> TemperatureUnit.CELSIUS
         }
-    }?: throw Exception(EXCEPTION_TEXT)
+    }?: TemperatureUnit.CELSIUS
 }
 
 fun windSpeedToDomain(windSpeed: String?): WindSpeedUnit {
@@ -46,7 +44,7 @@ fun windSpeedToDomain(windSpeed: String?): WindSpeedUnit {
         when (it) {
             KMH -> WindSpeedUnit.KILOMETERS_PER_HOUR
             MS -> WindSpeedUnit.METERS_PER_SECOND
-            else -> throw Exception(EXCEPTION_TEXT)
+            else -> WindSpeedUnit.KILOMETERS_PER_HOUR
         }
-    } ?: throw Exception(EXCEPTION_TEXT)
+    } ?: WindSpeedUnit.KILOMETERS_PER_HOUR
 }

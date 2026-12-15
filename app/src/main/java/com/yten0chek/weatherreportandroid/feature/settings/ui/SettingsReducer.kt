@@ -1,5 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.settings.ui
 
+import com.yten0chek.weatherreportandroid.core.presentation.toUserMessage
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
 
@@ -17,7 +18,9 @@ fun SettingsUiState.selectTemperatureNWindSpeedUnit(
         temperatureUnit = temperatureUnit,
         windSpeedUnit = windSpeedUnit)
 
-fun SettingsUiState.endLaunchWithError(e : Throwable) : SettingsUiState = copy(error = e.toString())
+fun SettingsUiState.endLaunchWithError(e : Throwable) : SettingsUiState = copy(error = e.toUserMessage())
+
+fun SettingsUiState.snackBarErrorHandle() : SettingsUiState = copy(error = null)
 
 fun SettingsUiState.goToBack() : SettingsUiState = copy(effect = SettingsUiEffect.OnBack)
 

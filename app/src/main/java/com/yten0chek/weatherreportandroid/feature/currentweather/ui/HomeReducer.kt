@@ -1,5 +1,8 @@
 package com.yten0chek.weatherreportandroid.feature.currentweather.ui
 
+import com.yten0chek.weatherreportandroid.core.presentation.parsers.temperatureParser
+import com.yten0chek.weatherreportandroid.core.presentation.parsers.windSpeedParser
+import com.yten0chek.weatherreportandroid.core.presentation.toUserMessage
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayPartWeather
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.WindSpeedUnit
@@ -17,10 +20,11 @@ fun HomeUiState.startLoading(): HomeUiState =
 fun HomeUiState.endLoadingWithError(error: Throwable): HomeUiState =
     copy(
         isLoading = false,
-        error = error.toString(),
+        error = error.toUserMessage(),
         temperature = "—",
         windSpeed = "Ветер: —",
         weatherSummary = "Нет данных",
+        precipitation = "Нет данных",
         dayPartsWeather = null
     )
 
@@ -35,17 +39,17 @@ fun HomeUiState.endLoadingWithData(
 ): HomeUiState =
     copy(
         isLoading = false,
-        temperature = "${(temperature * this.temperatureUnit.temperatureParser()).toInt()}°",
+        temperature = "${(this.temperatureUnit.temperatureParser(temperature)).toInt()}°",
         weatherSummary =
-            "$weather ${(temperatureMax * this.temperatureUnit.temperatureParser()).toInt()}°" +
-                    "/${(temperatureMin * this.temperatureUnit.temperatureParser()).toInt()}°",
+            "$weather ${(this.temperatureUnit.temperatureParser(temperatureMax)).toInt()}°" +
+                    "/${(this.temperatureUnit.temperatureParser(temperatureMin)).toInt()}°",
         windSpeed = "Ветер: ${windSpeed * this.windSpeedUnit.windSpeedParser()} ",
         precipitation = "Уровень осадков: $precipitation мм",
         dayPartsWeather = dayPartsWeather.map { part ->
             PartsWeather(
                 time = part.time,
-                temperatureMax = "${(part.temperatureMax * this.temperatureUnit.temperatureParser()).toInt()}°",
-                temperatureMin = "${(part.temperatureMin * this.temperatureUnit.temperatureParser()).toInt()}°",
+                temperatureMax = "${(this.temperatureUnit.temperatureParser(part.temperatureMax )).toInt()}°",
+                temperatureMin = "${(this.temperatureUnit.temperatureParser(part.temperatureMin)).toInt()}°",
                 weather = part.weather,
             )
         }
@@ -55,15 +59,6 @@ fun HomeUiState.goToSettings(): HomeUiState = copy(effect = HomeUiEffect.OnSetti
 
 fun HomeUiState.goToCitySelect(): HomeUiState = copy(effect = HomeUiEffect.OnCitySelect)
 
+fun HomeUiState.goToForecast() : HomeUiState = copy(effect = HomeUiEffect.OnForecast)
+
 fun HomeUiState.effectHandled(): HomeUiState = copy(effect = null)
-
-fun TemperatureUnit.temperatureParser(): Double = when (this) {
-    TemperatureUnit.CELSIUS -> 1.0
-    TemperatureUnit.FAHRENHEIT -> 33.8
-}
-
-fun WindSpeedUnit.windSpeedParser(): Double = when (this) {
-    WindSpeedUnit.KILOMETERS_PER_HOUR -> 1.0
-    WindSpeedUnit.METERS_PER_SECOND -> 0.278
-}
-

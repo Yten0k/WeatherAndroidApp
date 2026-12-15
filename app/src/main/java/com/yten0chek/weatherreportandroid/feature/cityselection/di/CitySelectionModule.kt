@@ -1,18 +1,23 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.di
 
-import com.yten0chek.weatherreportandroid.feature.cityselection.data.local.CitySelectLocalDataStore
-import com.yten0chek.weatherreportandroid.feature.cityselection.data.local.LocalDataStoreCitySelect
+import androidx.lifecycle.ViewModel
+import com.yten0chek.weatherreportandroid.core.presentation.ViewModelKey
 import com.yten0chek.weatherreportandroid.feature.cityselection.data.repository.CitySelectionRepositoryImpl
 import com.yten0chek.weatherreportandroid.feature.cityselection.domain.repository.CitySelectionRepository
+import com.yten0chek.weatherreportandroid.feature.cityselection.ui.CitySelectionViewModel
 import dagger.Binds
 import dagger.Module
+import dagger.multibindings.IntoMap
 
 @Module
 interface CitySelectionModule {
 
     @Binds
-    fun bindCitySelectionRepository(impl : CitySelectionRepositoryImpl) : CitySelectionRepository
+    fun bindCitySelectionRepository(impl: CitySelectionRepositoryImpl): CitySelectionRepository
+
 
     @Binds
-    fun bindCityLocalStore(impl : CitySelectLocalDataStore) : LocalDataStoreCitySelect
+    @IntoMap
+    @ViewModelKey(CitySelectionViewModel::class)
+    fun bindCitySelectionViewModel(impl: CitySelectionViewModel): ViewModel
 }

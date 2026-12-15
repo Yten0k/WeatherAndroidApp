@@ -1,22 +1,18 @@
 package com.yten0chek.weatherreportandroid
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.core.os.bundleOf
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.add
 import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
+import com.yten0chek.weatherreportandroid.core.presentation.launchSafe
 import com.yten0chek.weatherreportandroid.feature.cityselection.di.DaggerCitySelectionComponent
-import com.yten0chek.weatherreportandroid.feature.cityselection.domain.model.City
 import com.yten0chek.weatherreportandroid.feature.cityselection.domain.repository.CitySelectionRepository
+import com.yten0chek.weatherreportandroid.feature.cityselection.ui.CitySelectionFragment
 import com.yten0chek.weatherreportandroid.feature.currentweather.ui.HomeFragment
-import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-private const val DEFAULT_CITY = "Екатеринбург"
-private const val DEFAULT_LATITUDE = 56.8333
-private const val DEFAULT_LONGITUDE = 60.5833
 
 class MainActivity : FragmentActivity() {
 
@@ -41,36 +37,50 @@ class MainActivity : FragmentActivity() {
 
             val repository = checkNotNull(citySelectionRepository)
 
-            lifecycleScope.launch {
+            lifecycleScope.launchSafe(
+                onError = {
+                    showErrorToast()
+                    openCitySelectionFragment()
+                }
+            ) {
                 val city = repository.getDefault()
 
-                if(city == null){
-                    supportFragmentManager.commit {
-                        setReorderingAllowed(true)
-                        add<HomeFragment>(
-                            R.id.fragment_container,
-                            args = Bundle().apply {
-                                putString("city", DEFAULT_CITY)
-                                putDouble("latitude", DEFAULT_LATITUDE)
-                                putDouble("longitude", DEFAULT_LONGITUDE)
-                            }
-                        )
-                    }
-                }
-                else{
-                    supportFragmentManager.commit {
-                        setReorderingAllowed(true)
-                        add<HomeFragment>(
-                            R.id.fragment_container,
-                            args = Bundle().apply {
-                                putString("city", city.name)
-                                putDouble("latitude", city.latitude)
-                                putDouble("longitude", city.longitude)
-                            }
-                        )
-                    }
+                if (city == null) {
+                    openCitySelectionFragment()
+                } else {
+                    openWeatherFragment(city.name, city.latitude, city.longitude)
                 }
             }
         }
+    }
+
+    private fun openWeatherFragment(name: String, latitude: Double, longitude: Double) {
+        supportFragmentManager.commit {
+            setReorderingAllowed(true)
+            add<HomeFragment>(
+                R.id.fragment_container,
+                args = Bundle().apply {
+                    putString("city", name)
+                    putDouble("latitude", latitude)
+                    putDouble("longitude", longitude)
+                }
+            )
+        }
+    }
+
+    private fun openCitySelectionFragment(){
+        supportFragmentManager.commit {
+            setReorderingAllowed(true)
+            add<CitySelectionFragment>(R.id.fragment_container)
+        }
+    }
+
+
+    private fun showErrorToast() {
+        Toast.makeText(
+            this,
+            "Не удалось загрузить сохранённый город",
+            Toast.LENGTH_LONG,
+        ).show()
     }
 }

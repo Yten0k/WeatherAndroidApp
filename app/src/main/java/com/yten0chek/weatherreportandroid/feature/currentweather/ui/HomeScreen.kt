@@ -18,9 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -101,7 +99,7 @@ fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable(onClick = {})
+                        .clickable(onClick = {onAction(HomeUiAction.UiForecastAction)})
                         .padding(vertical = 22.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -118,7 +116,7 @@ fun HomeScreen(
 }
 
 @Composable
-fun TopHomeBar(
+private fun TopHomeBar(
     city: String,
     isLoading: Boolean,
     temperatureUnit : TemperatureUnit,
@@ -154,7 +152,7 @@ fun TopHomeBar(
             TemperatureUnitText(temperatureUnit)
 
             Text(
-                text = stringResource(R.string.city_selection),
+                text = stringResource(R.string.plus),
                 fontSize = 24.sp,
                 lineHeight = 36.sp,
                 modifier = Modifier
@@ -168,7 +166,7 @@ fun TopHomeBar(
                 fontSize = 24.sp,
                 lineHeight = 36.sp,
                 modifier = Modifier
-                    .clickable(onClick = { onAction(HomeUiAction.UiBackAction) })
+                    .clickable(onClick = { onAction(HomeUiAction.UiSettingsAction) })
                     .padding(horizontal = 6.dp),
                 color = MaterialTheme.colorScheme.onBackground
             )
@@ -191,7 +189,7 @@ fun TemperatureUnitText(temperatureUnit: TemperatureUnit){
 }
 
 @Composable
-fun MainContent(
+private fun MainContent(
     temperature: String,
     weatherSummary: String,
     windSpeed: String,
@@ -252,7 +250,7 @@ fun MainContent(
 }
 
 @Composable
-fun DayWeatherCard(
+private fun DayWeatherCard(
     dayPartsWeather: List<PartsWeather>?,
     isLoading: Boolean,
     error: String?,
@@ -313,7 +311,7 @@ fun DayWeatherCard(
 }
 
 @Composable
-fun DayPartColumn(
+private fun DayPartColumn(
     time: String,
     temperatureMax: String,
     temperatureMin: String,

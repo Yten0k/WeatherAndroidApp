@@ -1,0 +1,18 @@
+package com.yten0chek.weatherreportandroid.core.data.local
+
+import com.yten0chek.weatherreportandroid.core.data.local.dto.FavoriteCityDto
+import com.yten0chek.weatherreportandroid.core.data.local.dto.ReturnFavorite
+
+interface LocalDataStore {
+    suspend fun getDefault() : FavoriteCityDto?
+    suspend fun putDefault(id : Long)
+    suspend fun addFavorite(
+        id : Long,
+        name : String,
+        latitude : Double,
+        longitude : Double
+    )
+
+    suspend fun getFavorite() : ReturnFavorite
+    suspend fun deleteFavourite(id : Long)
+}
