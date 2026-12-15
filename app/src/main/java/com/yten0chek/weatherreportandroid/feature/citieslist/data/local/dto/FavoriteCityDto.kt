@@ -1,4 +1,4 @@
-package com.yten0chek.weatherreportandroid.core.data.local.dto
+package com.yten0chek.weatherreportandroid.feature.citieslist.data.local.dto
 
 import kotlinx.serialization.Serializable
 

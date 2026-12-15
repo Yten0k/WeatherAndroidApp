@@ -1,6 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.cityselection.data.mapper
 
-import com.yten0chek.weatherreportandroid.core.data.local.dto.FavoriteCityDto
+import com.yten0chek.weatherreportandroid.feature.cityselection.data.dto.FavoriteCityDto
 import com.yten0chek.weatherreportandroid.feature.cityselection.domain.model.FavoriteCity
 
 fun FavoriteCityDto.toDomain(isDefault : Boolean): FavoriteCity {

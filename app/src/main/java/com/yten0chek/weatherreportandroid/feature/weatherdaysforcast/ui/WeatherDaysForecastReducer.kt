@@ -1,6 +1,6 @@
 package com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.ui
 
-import com.yten0chek.weatherreportandroid.core.presentation.parsers.temperatureParser
+import com.yten0chek.weatherreportandroid.feature.currentweather.ui.temperatureParser
 import com.yten0chek.weatherreportandroid.core.presentation.toUserMessage
 import com.yten0chek.weatherreportandroid.feature.settings.domain.model.TemperatureUnit
 import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.domain.model.DaysForecast

@@ -3,8 +3,6 @@ package com.yten0chek.weatherreportandroid.feature.currentweather.data.mapper
 import com.yten0chek.weatherreportandroid.core.data.remote.dto.HourlyDto
 import com.yten0chek.weatherreportandroid.core.data.remote.dto.HourlyWeatherResponseDto
 import com.yten0chek.weatherreportandroid.core.data.remote.dto.WeatherResponseDto
-import com.yten0chek.weatherreportandroid.core.presentation.parsers.weatherEmojiParse
-import com.yten0chek.weatherreportandroid.core.presentation.parsers.weatherTextParse
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayPart
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayPartWeather
 import com.yten0chek.weatherreportandroid.feature.currentweather.domain.model.DayWeather
@@ -63,4 +61,55 @@ private fun HourlyDto.toPartDay(
         temperatureMin = this.temperature.slice(startHour..endHour).min(),
         weather = weatherEmojiParse(this.weatherCode.slice(startHour..endHour).max()),
     )
+}
+
+fun weatherTextParse(weather: Int): String = when (weather) {
+    0 -> "Ясно"
+    1 -> "Преимущественно ясно"
+    2 -> "Переменная облачность"
+    3 -> "Пасмурно"
+    45 -> "Туман"
+    48 -> "Туман с образованием изморози"
+    51 -> "Слабая морось"
+    53 -> "Умеренная морось"
+    55 -> "Сильная морось"
+    56 -> "Слабая переохлаждённая морось"
+    57 -> "Сильная переохлаждённая морось"
+    61 -> "Слабый дождь"
+    63 -> "Умеренный дождь"
+    65 -> "Сильный дождь"
+    66 -> "Слабый переохлаждённый дождь"
+    67 -> "Сильный переохлаждённый дождь"
+    71 -> "Слабый снегопад"
+    73 -> "Умеренный снегопад"
+    75 -> "Сильный снегопад"
+    77 -> "Снежные зёрна"
+    80 -> "Слабый ливневый дождь"
+    81 -> "Умеренный ливневый дождь"
+    82 -> "Очень сильный ливневый дождь"
+    85 -> "Слабый ливневый снег"
+    86 -> "Сильный ливневый снег"
+    95 -> "Гроза"
+    96 -> "Гроза с небольшим градом"
+    97 -> "Сильная гроза"
+    99 -> "Гроза с сильным градом"
+    else -> "Неизвестно"
+}
+
+fun weatherEmojiParse(weather: Int): String = when (weather) {
+    0 -> "☀️"
+    1 -> "🌤️"
+    2 -> "⛅"
+    3 -> "☁️"
+    45, 48 -> "🌫️"
+    51, 53, 55 -> "🌦️"
+    56, 57 -> "🌧️🧊"
+    61, 63, 65 -> "🌧️"
+    66, 67 -> "🌧️🧊"
+    71, 73, 75, 77 -> "🌨️"
+    80, 81, 82 -> "🌧️"
+    85, 86 -> "🌨️"
+    95, 97 -> "⛈️"
+    96, 99 -> "⛈️🧊"
+    else -> "❓"
 }

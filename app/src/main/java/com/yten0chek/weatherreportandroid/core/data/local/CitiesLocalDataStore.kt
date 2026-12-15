@@ -1,22 +1,16 @@
 package com.yten0chek.weatherreportandroid.core.data.local
 
 import android.content.Context
-import androidx.datastore.dataStore
 import androidx.datastore.preferences.core.MutablePreferences
-import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.yten0chek.weatherreportandroid.core.data.local.dto.FavoriteCityDto
-import com.yten0chek.weatherreportandroid.core.data.local.dto.ReturnFavorite
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
+import com.yten0chek.weatherreportandroid.feature.cityselection.data.dto.FavoriteCityDto
+import com.yten0chek.weatherreportandroid.feature.cityselection.data.dto.ReturnFavorite
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
-import kotlin.collections.orEmpty
 
 class CitiesLocalDataStore @Inject constructor(
     private val context: Context

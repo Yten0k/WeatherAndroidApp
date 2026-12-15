@@ -1,7 +1,7 @@
 package com.yten0chek.weatherreportandroid.core.data.local
 
-import com.yten0chek.weatherreportandroid.core.data.local.dto.FavoriteCityDto
-import com.yten0chek.weatherreportandroid.core.data.local.dto.ReturnFavorite
+import com.yten0chek.weatherreportandroid.feature.cityselection.data.dto.FavoriteCityDto
+import com.yten0chek.weatherreportandroid.feature.cityselection.data.dto.ReturnFavorite
 
 interface LocalDataStore {
     suspend fun getDefault() : FavoriteCityDto?
