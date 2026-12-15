@@ -16,7 +16,4 @@ interface GeocodingModule {
 
     @Binds
     fun bindGeocodingRepository(impl: GeocodingRepositoryImpl): GeocodingRepository
-
-    @Binds
-    fun bindLocalDataStore(impl : CitiesLocalDataStore) : LocalDataStore
 }

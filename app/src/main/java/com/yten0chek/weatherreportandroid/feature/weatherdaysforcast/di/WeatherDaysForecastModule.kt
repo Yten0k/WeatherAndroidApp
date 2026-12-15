@@ -16,11 +16,4 @@ interface WeatherDaysForecastModule {
     fun bindWeatherDaysForecastRepository(
         impl: WeatherDaysForecastRepositoryImpl,
     ): WeatherDaysForecastRepository
-
-    @Binds
-    @IntoMap
-    @ViewModelKey(WeatherDaysForecastViewModel::class)
-    fun bindWeatherDaysForecastViewModel(
-        impl : WeatherDaysForecastViewModel
-    ) : ViewModel
 }

@@ -1,6 +1,7 @@
 package com.yten0chek.weatherreportandroid.app.di
 
 import android.content.Context
+import com.yten0chek.weatherreportandroid.core.di.LocalDataModule
 import com.yten0chek.weatherreportandroid.core.di.NetworkModule
 import com.yten0chek.weatherreportandroid.feature.citieslist.di.GeocodingDependencies
 import com.yten0chek.weatherreportandroid.feature.citieslist.di.GeocodingModule
@@ -17,7 +18,9 @@ import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.di.WeatherD
 import com.yten0chek.weatherreportandroid.feature.weatherdaysforcast.ui.WeatherDaysForecastViewModel
 import dagger.BindsInstance
 import dagger.Component
+import javax.inject.Singleton
 
+@Singleton
 @Component(
     modules = [
         WeatherModule::class,
@@ -25,6 +28,7 @@ import dagger.Component
         GeocodingModule::class,
         GeocodingNetworkModule::class,
         NetworkModule::class,
+        LocalDataModule::class,
         WeatherDaysForecastModule::class,
         SettingsDataModule::class,
     ]

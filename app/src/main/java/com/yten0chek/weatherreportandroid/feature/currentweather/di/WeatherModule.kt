@@ -18,10 +18,4 @@ interface WeatherModule {
     @Binds
     fun bindWeatherRepository(impl: WeatherRepositoryImpl): WeatherRepository
 
-    @Binds
-    @IntoMap
-    @ViewModelKey(HomeViewModel::class)
-    fun bindWeatherViewModel(
-        impl: HomeViewModel
-    ): ViewModel
 }
